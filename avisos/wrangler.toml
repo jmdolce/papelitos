@@ -4,6 +4,7 @@ compatibility_date = "2026-11-01"
 
 [[kv_namespaces]]
 binding = "SUBS"
+id = "a8867f3725f64910acd79f3eff281f63"
 
 # 14:00 UTC = 11:00 en Argentina
 [triggers]
