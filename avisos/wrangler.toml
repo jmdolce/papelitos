@@ -1,0 +1,14 @@
+name = "papelitos-avisos"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[[kv_namespaces]]
+binding = "SUBS"
+
+# 14:00 UTC = 11:00 en Argentina
+[triggers]
+crons = ["0 14 * * *"]
+
+[vars]
+ORIGEN = "https://jmdolce.github.io"
+BASE = "https://pipiland-juegos-default-rtdb.firebaseio.com/papelitos/p/"

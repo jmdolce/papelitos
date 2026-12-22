@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Papelitos</title>
+<meta name="description" content="Frascos con ideas para que la app decida por los dos.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFD23F" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#26102F" media="(prefers-color-scheme:dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Papelitos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="iconos/180.png">
+<link rel="icon" href="iconos/192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;600;800&family=Patrick+Hand&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFD23F,#26102F);--ink:light-dark(#2B1036,#FFF3D6);--mute:light-dark(#5C3B55,#CDB4CF);--pan:light-dark(#FFF6DC,#3A1D46);--lin:light-dark(#2B103630,#FFF3D633);--acc:#D42A48;--vid:light-dark(#ffffff8c,#ffffff24);--mano:"Patrick Hand","Bradley Hand",cursive}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 Gabarito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}h1{font-size:36px;line-height:1.05;font-weight:800}h2{font-size:22px;line-height:1.15;font-weight:800}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#app{max-width:760px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}.top h1{flex:1;overflow-wrap:anywhere}
+.ico{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--pan)}
+.ico svg{width:22px}
+.b{min-height:50px;padding:11px 20px;border-radius:14px;background:var(--pan);font-weight:600}
+.b.p{background:var(--acc);color:#fff;font-weight:800}.b.g{width:100%;min-height:60px;font-size:20px}
+.b.s{min-height:44px;padding:8px 14px;font-size:16px}.b:disabled{opacity:.45;cursor:default}
+.caja .b:not(.p),dialog .b:not(.p){background:light-dark(#F7DE9A,#5A3468)}
+.fila{display:flex;flex-wrap:wrap;gap:10px}
+.fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(150px,45%),1fr));gap:22px 16px}
+.fr button{padding:0;text-align:center}.fr svg{width:100%;max-width:170px;display:block;margin:0 auto 6px}
+.fr b{display:block;font-size:20px;line-height:1.15;overflow-wrap:anywhere}.fr span,.m{color:var(--mute);font-size:15px}
+.caja{background:var(--pan);border-radius:18px;padding:16px;margin-bottom:18px}.caja h2{margin:2px 0 12px;overflow-wrap:anywhere}
+.lista{list-style:none;margin:0 0 26px;padding:0;display:grid;gap:10px}
+.pap{width:100%;text-align:left;background:#fff;color:#2B1036;padding:12px 16px;border-radius:3px;box-shadow:0 2px 0 #2B103630;font:21px/1.2 var(--mano);overflow-wrap:anywhere}
+.pap small{display:block;font:14px/1.35 Gabarito,system-ui,sans-serif;color:#5C3B55;margin-top:4px}
+.pap img{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:3px;margin-top:10px;background:#F3E6F0;min-height:120px}
+.sorp{background:#8B3FC7;color:#fff}.sorp small{color:#fff}
+.chk{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 14px}.chk input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--acc)}
+.plan+.plan{border-top:2px solid var(--lin);margin-top:14px;padding-top:12px}
+.pap .fila{margin-top:10px;font-family:Gabarito,system-ui,sans-serif}.pap .b{background:#F3E6F0}.pap .b.p{background:var(--acc)}
+.sec{margin:26px 0 12px}
+.hero{display:grid;justify-items:center;gap:14px;margin-bottom:22px}.hero svg{width:min(56vw,230px)}
+.add{display:flex;gap:8px;margin:0 0 14px}.add input{flex:1}
+input,select,textarea{width:100%;min-height:50px;padding:11px 14px;border-radius:12px;border:2px solid var(--lin);background:light-dark(#fff,#26102F);font-size:17px}
+input[type=date]{-webkit-appearance:none;appearance:none}
+label{display:block;margin:0 0 14px;font-weight:600}label>input,label>select,label>textarea{margin-top:5px;font-weight:400}
+.ch{display:flex;flex-wrap:wrap;gap:8px;margin:5px 0 16px}
+.ch button{min-height:44px;padding:8px 14px;border-radius:22px;border:2px solid var(--lin);font-size:16px}.ch button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.t{font-weight:600}
+nav{position:fixed;inset:auto 0 0;background:var(--ink);color:var(--bg);display:flex;justify-content:center;padding:6px 10px calc(6px + env(safe-area-inset-bottom));z-index:2}
+nav button{flex:1;max-width:220px;min-height:50px;border-radius:12px;font-weight:600;font-size:16px}nav button[aria-current=page]{background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92dvh;overflow:auto;background:var(--pan);color:var(--ink);border-radius:24px 24px 0 0}
+dialog::backdrop{background:#1a0a2199}dialog form{padding:22px 18px calc(20px + env(safe-area-inset-bottom))}dialog h2{margin-bottom:16px;font-size:26px}
+@media(min-width:640px){dialog{margin:auto;border-radius:24px}}
+#sorteo{position:fixed;inset:0;z-index:5;background:#D42A48;color:#fff;overflow:auto;display:none;text-align:center}
+#sorteo.on{display:grid;align-content:center;justify-items:center;gap:22px;padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom))}
+#sorteo svg{width:min(38vw,150px);animation:sac .7s}
+.gran{background:#fff;color:#2B1036;width:min(100%,430px);padding:34px 22px;border-radius:4px;box-shadow:0 14px 0 #8E1530;font:clamp(32px,9vw,46px)/1.08 var(--mano);overflow-wrap:anywhere;animation:abre .6s .6s both cubic-bezier(.2,1.3,.4,1)}
+.cada{width:min(100%,430px)}.cada .fila{margin-top:22px;flex-wrap:nowrap}.cada small{display:block;font:600 15px/1.3 Gabarito,system-ui,sans-serif;color:#5C3B55;margin-bottom:6px}.combo .gran{padding:18px;font-size:29px;box-shadow:0 8px 0 #8E1530}.combo .cada .fila{margin-top:15px}.combo svg{display:none}
+#sorteo .ac{width:min(100%,430px);display:grid;gap:10px;animation:apa .3s 1.1s both}#sorteo .b{background:#A81D38;color:#fff;width:100%}#sorteo .b.p{background:#FFD23F;color:#2B1036}
+@keyframes sac{20%,60%{transform:rotate(-9deg)}40%,80%{transform:rotate(9deg)}}@keyframes abre{from{transform:translateY(-70px) scale(.15,.05) rotate(-12deg);opacity:0}}@keyframes apa{from{opacity:0}}
+#av{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;z-index:9;width:max-content;max-width:90vw;font-weight:600}#av:empty{display:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="sorteo" role="dialog" aria-modal="true" aria-label="Sorteo"></div>
+<dialog id="dlg"></dialog>
+<div id="av" role="status"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+{
+/* Configuración pública de Firebase: no es secreta, lo que protege la base son las reglas. */
+const CFG={apiKey:'AIzaSyA4eJFQNwngSGmouhi1ji-E9A2_zJFCGOI',authDomain:'pipiland-juegos.firebaseapp.com',databaseURL:'https://pipiland-juegos-default-rtdb.firebaseio.com',projectId:'pipiland-juegos',appId:'1:492657050983:web:b540a66f604d70ba301bc2'};
+const BASE='papelitos/';
+/* Dirección del servidor de avisos (carpeta avisos/). Vacía, la app esconde los avisos. */
+const AVISOS='';
+
+const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),sor=$('#sorteo');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const ls={get:k=>{try{return localStorage.getItem('papelitos-'+k)}catch{return null}},set:(k,v)=>{try{localStorage.setItem('papelitos-'+k,v)}catch{}},del:k=>{try{localStorage.removeItem('papelitos-'+k)}catch{}}};
+const rid=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>'abcdefghijkmnpqrstuvwxyz23456789'[b%32]).join('');
+const hoy=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fecha=s=>{if(!s)return'';const[a,m,d]=String(s).split('-').map(Number);return new Date(a,m-1,d).toLocaleDateString('es-AR',{day:'numeric',month:'long',...(a!==new Date().getFullYear()&&{year:'numeric'})})};
+const okCod=c=>/^[a-z0-9]{24}$/.test(c||''),okUid=u=>/^[a-z0-9]{10}$/.test(u||'');
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+
+const PLATA=['Gratis','Barato','Medio','Caro'],TIEMPO=['Un rato','Medio día','Todo el día'],LUGAR=['En casa','Afuera'];
+const FALTA={fecha:'Una fecha',plata:'Plata',juntos:'Estar juntos',algun:'Algún día'};
+const COL=['#D42A48','#2F6FDE','#1F9D74','#F07C1B','#8B3FC7','#0E8FA3'];
+
+/* Estado */
+let D=null,ref=null,db=null,cargado=false,error='',conectado=false,V={t:'frascos',f:null},F={},verSorteo='',SP=false;
+const q=new URLSearchParams(location.search);
+let cod=okCod(q.get('p'))?q.get('p'):null,yo=okUid(q.get('u'))?q.get('u'):null;
+if(!cod&&okCod(ls.get('cod'))){cod=ls.get('cod');yo=ls.get('yo')}
+else if(cod&&!yo&&ls.get('cod')===cod)yo=ls.get('yo');
+
+const ents=o=>Object.entries(o||{}).map(([id,x])=>({...x,id}));
+const frascos=()=>ents(D?.f).sort((a,b)=>(a.o||0)-(b.o||0));
+const papeles=()=>ents(D?.p).sort((a,b)=>(b.c||0)-(a.c||0));
+const cerrado=f=>!!f?.z&&!(f.d&&f.d<=hoy());
+const espera=p=>!!p.q&&!(p.q.t==='fecha'&&p.q.f&&p.q.f<=hoy());
+const pareja=()=>ents(D?.m).find(m=>m.id!==yo);
+/* Una sorpresa solo la lee quien la escribió, hasta que sale. */
+const oculta=p=>!!p.o&&!p.e&&p.by!==yo;
+const txt=p=>oculta(p)?'Sorpresa de '+nom(p.by):p.t;
+const nom=u=>D?.m?.[u]?.n||'Alguien';
+/* Lo que se puede sortear: sigue adentro, no lo vetaron hoy, no espera nada y pasa los filtros. Sin etiqueta, pasa siempre. */
+const sirve=(p,fl={})=>!p.e&&p.w!==hoy()&&!espera(p)&&(fl.g==null||p.g==null||p.g<=fl.g)&&(fl.h==null||p.h==null||p.h<=fl.h)&&(fl.l==null||p.l==null||p.l===fl.l);
+const enJuego=(d,fid,fl,no=[])=>ents(d.p).filter(p=>p.f===fid&&!no.includes(p.id)&&sirve(p,fl));
+const usados=s=>[...s.i.map(x=>x.id),...Object.values(s.v||{})];
+/* Un papelito gana peso por semana de espera, hasta 5 veces más. */
+function elegir(l){const w=l.map(p=>1+Math.min(4,Math.max(0,Date.now()-(p.c||0))/6048e5));let r=Math.random()*w.reduce((a,b)=>a+b,0);for(let i=0;i<l.length;i++)if((r-=w[i])<0)return l[i];return l[l.length-1]}
+
+let avT;function aviso(t){$('#av').textContent=t;clearTimeout(avT);avT=setTimeout(()=>$('#av').textContent='',3200)}
+const falla=e=>{console.error(e);aviso('No se pudo guardar. Probá de nuevo.')};
+const up=o=>ref.update(o).catch(falla);
+/* Los pasos del sorteo van en una transacción: si los dos tocan a la vez, vale uno solo. */
+const tx=fn=>ref.transaction(d=>d?fn(d):d).catch(falla);
+
+/* Conexión */
+function escuchar(){
+  if(ref)ref.off();ref=null;cargado=false;error='';D=null;
+  if(!cod)return pintar();
+  try{D=JSON.parse(ls.get('copia-'+cod))}catch{}
+  if(!db){error='No se pudo cargar la conexión. Revisá internet y volvé a abrir la app.';return pintar()}
+  ref=db.ref(BASE+'p/'+cod);
+  ref.on('value',s=>{const primera=!cargado;D=s.val();cargado=true;if(primera)presencia();error='';if(D)ls.set('copia-'+cod,JSON.stringify(D));pintar()},e=>{console.error(e);error=/permission/i.test(e.message+e.code)?'Firebase no da permiso: falta publicar las reglas nuevas de la base.':'No se pudo leer: '+e.message;pintar()});
+  pintar();
+}
+/* Quién tiene la app abierta: a esa persona no hace falta mandarle avisos. */
+function presencia(){if(!ref||!cargado||!yo||!D?.m?.[yo])return;const r=ref.child(`m/${yo}/on`);if(document.hidden)r.remove().catch(()=>{});else if(conectado){r.onDisconnect().remove();r.set(true).catch(()=>{})}}
+const post=(ruta,o)=>fetch(AVISOS+ruta,{method:'POST',keepalive:true,body:JSON.stringify({cod,uid:yo,...o})});
+function avisar(tipo){const o=pareja();if(AVISOS&&o&&!o.on)post('/avisar',{tipo}).catch(()=>{})}
+const puedePush='serviceWorker'in navigator&&'PushManager'in window&&'Notification'in window;
+const b64=t=>Uint8Array.from(atob(t.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function suscripcion(){if(!puedePush)return null;const g=await navigator.serviceWorker.getRegistration();return g?g.pushManager.getSubscription():null}
+/* Fotos: achicadas y sin los datos de ubicación, aparte de los papelitos para bajarlas solo al mirarlas. */
+async function achicar(file){
+  const u=URL.createObjectURL(file);
+  try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1200/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*k);c.height=Math.round(im.naturalHeight*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    for(const cal of[.75,.55,.35]){const d=c.toDataURL('image/jpeg',cal);if(d.length<600000)return d}throw Error('foto muy pesada')}finally{URL.revokeObjectURL(u)}}
+const fotos=new Map();let ojo;
+function verFotos(){
+  ojo?.disconnect();
+  const pon=(im,d)=>{if(/^data:image\/jpeg;base64,/.test(d||''))im.src=d;else im.remove()};
+  ojo=new IntersectionObserver(l=>l.forEach(async x=>{if(!x.isIntersecting)return;const im=x.target,k=im.dataset.foto;ojo.unobserve(im);
+    if(!fotos.has(k))fotos.set(k,db.ref(BASE+'fotos/'+cod+'/'+k.split('|')[0]).once('value').then(s=>s.val()));
+    try{const d=await fotos.get(k);fotos.set(k,d);pon(im,d)}catch(e){fotos.delete(k);console.error(e)}}),{rootMargin:'300px'});
+  app.querySelectorAll('[data-foto]').forEach(im=>{const d=fotos.get(im.dataset.foto);typeof d==='string'?pon(im,d):ojo.observe(im)});
+}
+function entrar(c,u){cod=c;yo=u;ls.set('cod',c);ls.set('yo',u);history.replaceState(null,'',`?p=${c}&u=${u}`);escuchar()}
+const invitar=()=>`${location.origin}${location.pathname}?p=${cod}`;
+
+/* Dibujos */
+const PAPC=['#fff','#FF8FA8','#8CC8FF','#9BE3BF','#FFB36B','#D9B3FF'];
+function frasco(n,c,z){let h='';const k=Math.min(n,18);
+  for(let i=0;i<k;i++){const f=Math.floor(i/4),x=24+(i%4)*18+(f%2)*5,y=122-f*17,r=(i*47)%50-25;h+=`<g transform="translate(${x} ${y}) rotate(${r} 9 7)"><path d="M0 0h20v14H0z" fill="${PAPC[(i*5+2)%6]}"/><path d="M0 0l10 8L20 0v14H0z" fill="#2B1036" opacity=".13"/></g>`}
+  return`<svg viewBox="0 0 120 152" aria-hidden="true"><ellipse cx="62" cy="146" rx="46" ry="5" fill="#2B1036" opacity=".2"/><path d="M26 30h68c0 8 14 11 14 27v70c0 12-7 18-18 18H30c-11 0-18-6-18-18V57c0-16 14-19 14-27z" fill="var(--vid)"/>${h}<path d="M26 30h68c0 8 14 11 14 27v70c0 12-7 18-18 18H30c-11 0-18-6-18-18V57c0-16 14-19 14-27z" fill="none" stroke="#fff" stroke-width="3"/><path d="M22 62v58" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/><rect x="21" y="9" width="78" height="22" rx="5" fill="${c}"/><path d="M21 23h78v3a5 5 0 0 1-5 5H26a5 5 0 0 1-5-5z" fill="#2B1036" opacity=".25"/>${z?`<g><rect x="42" y="78" width="36" height="30" rx="6" fill="#2B1036"/><path d="M50 79v-8a10 10 0 0 1 20 0v8" fill="none" stroke="#2B1036" stroke-width="6"/><circle cx="60" cy="92" r="4" fill="#FFD23F"/></g>`:''}</svg>`}
+const col=f=>COL[(f.k||0)%COL.length];
+const IC={eng:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>',atr:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>'};
+const ico=(a,i,t)=>`<button class="ico" data-a="${a}" aria-label="${t}">${IC[i]}</button>`;
+const cuantos=n=>n===1?'1 papelito':n+' papelitos';
+const datos=p=>oculta(p)?'Se lee cuando salga':[p.w===hoy()&&'Vetado hoy, vuelve mañana',p.o&&!p.e&&'Sorpresa',p.g!=null&&PLATA[p.g],p.h!=null&&TIEMPO[p.h],p.l!=null&&LUGAR[p.l],p.q&&(p.q.t==='fecha'?(espera(p)?'Desde el '+fecha(p.q.f):'Se liberó el '+fecha(p.q.f)):'Falta: '+(FALTA[p.q.t]||'').toLowerCase()+(p.q.m?' ('+p.q.m+')':''))].filter(Boolean).map(esc).join(' · ');
+const papel=p=>`<li><button class="pap ${oculta(p)?'sorp':''}" data-a="papel" data-id="${esc(p.id)}">${esc(txt(p))}${datos(p)?`<small>${datos(p)}</small>`:''}</button></li>`;
+const tarjetaF=(f,n)=>`<button data-a="abrir" data-id="${esc(f.id)}">${frasco(n,col(f),cerrado(f))}<b>${esc(f.n)}</b><span>${cerrado(f)&&f.d?'Se abre el '+fecha(f.d):n?cuantos(n):'Vacío'}</span></button>`;
+
+/* Pantallas */
+function vInicio(){return`<div class="hero">${frasco(14,COL[0])}<h1>Papelitos</h1><p style="text-align:center">Metan ideas en los frascos. Cuando no sepan qué hacer, la app saca una.</p></div>
+<form class="caja" data-f="crear"><label>Tu nombre<input id="n1" name="n" maxlength="20" required autocomplete="given-name"></label><button class="b p g">Crear nuestros frascos</button></form>
+<form class="caja" data-f="pegar"><label>¿Ya te invitaron? Pegá el enlace<input id="n2" name="u" required autocomplete="off" autocapitalize="off"></label><button class="b">Entrar</button></form>`}
+function vUnirse(){const m=ents(D.m);return`<div class="hero">${frasco(14,COL[0])}<h1>Papelitos</h1></div>${m.length?`<div class="caja"><h2>¿Quién sos?</h2><div class="fila">${m.map(x=>`<button class="b" data-a="soy" data-id="${esc(x.id)}">${esc(x.n)}</button>`).join('')}</div></div>`:''}
+${m.length<2?`<form class="caja" data-f="unirse"><label>Es mi primera vez, me llamo<input id="n3" name="n" maxlength="20" required autocomplete="given-name"></label><button class="b p g">Entrar</button></form>`:''}`}
+const conAlgo=()=>frascos().filter(f=>!cerrado(f)&&enJuego(D,f.id).length);
+function vFrascos(){
+  const planes=papeles().filter(p=>p.e==='p').sort((a,b)=>(b.st||0)-(a.st||0)).slice(0,4),sola=Object.keys(D.m||{}).length<2;
+  const ios=/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone&&!ls.get('sininst');
+  /* Una vez cada dos semanas pregunta por algo que está esperando sin fecha. */
+  const pre=!planes.length&&papeles().reverse().find(p=>!p.e&&p.q&&p.q.t!=='fecha'&&Date.now()-(p.r||p.c)>12096e5);
+  return`<header class="top"><h1>¿Qué hacemos?</h1>${ico('ajustes','eng','Ajustes')}</header>
+${planes.length?`<div class="caja"><p class="m">El plan es</p>${planes.map(p=>`<div class="plan"><h2>${esc(p.t)}</h2><div class="fila"><button class="b p s" data-a="hecho" data-id="${esc(p.id)}">Ya lo hicimos</button><button class="b s" data-a="devolver" data-id="${esc(p.id)}">Al final no</button></div></div>`).join('')}</div>`:''}
+${pre?`<div class="caja"><p class="m">¿Y esto, ya se puede?</p><h2>${esc(txt(pre))}</h2><div class="fila"><button class="b p s" data-a="sepuede" data-id="${esc(pre.id)}">Sí, ya se puede</button><button class="b s" data-a="todavia" data-id="${esc(pre.id)}">Todavía no</button></div></div>`:''}
+${sola?`<div class="caja"><h2>Falta tu pareja</h2><p style="margin-bottom:12px">Mandale el enlace para que entre desde su celu.</p><button class="b p s" data-a="invitar">Mandar el enlace</button></div>`:''}
+${ios?`<div class="caja"><h2>Ponela en tu inicio</h2><p style="margin-bottom:12px">En Safari, tocá Compartir y después «Agregar a inicio».</p><button class="b s" data-a="sininst">Listo</button></div>`:''}
+<div class="fr">${frascos().filter(f=>!cerrado(f)).map(f=>tarjetaF(f,enJuego(D,f.id).length)).join('')}</div>
+<div class="fila" style="margin-top:28px">${conAlgo().length>1?'<button class="b p" data-a="combo">Armar un combo</button>':''}<button class="b" data-a="nuevof">Agregar un frasco</button></div>`}
+function vLuego(){
+  const fs=frascos().filter(cerrado),ab=new Set(frascos().filter(f=>!cerrado(f)).map(f=>f.id)),ps=papeles().filter(p=>!p.e&&espera(p)&&ab.has(p.f));
+  return`<header class="top"><h1>Más adelante</h1></header><p style="margin-bottom:22px">Lo que todavía no pueden hacer. No entra en el sorteo hasta que se pueda.</p>
+<div class="fr">${fs.map(f=>tarjetaF(f,papeles().filter(p=>p.f===f.id&&!p.e).length)).join('')}</div>
+<p style="margin:24px 0"><button class="b" data-a="nuevofz">Agregar un frasco cerrado</button></p>
+${ps.length?`<h2 class="sec">Esperan en otros frascos</h2><ul class="lista">${ps.map(papel).join('')}</ul>`:''}`}
+function vFrasco(f){
+  const z=cerrado(f),todos=papeles().filter(p=>p.f===f.id&&!p.e),listos=enJuego(D,f.id),n=enJuego(D,f.id,F).length;
+  const esp=z?[]:todos.filter(espera),dentro=z?todos:todos.filter(p=>!espera(p));
+  const chips=(k,ops)=>`<div class="ch">${ops.map((o,i)=>`<button data-a="filtro" data-k="${k}" data-v="${i}" aria-pressed="${F[k]===i}">${k==='l'||!i?'':'Hasta '}${k==='l'||!i?o:o.toLowerCase()}</button>`).join('')}</div>`;
+  return`<header class="top">${ico('volver','atr','Volver')}<h1>${esc(f.n)}</h1>${ico('editarf','eng','Editar el frasco')}</header>
+<div class="hero">${frasco(z?todos.length:listos.length,col(f),z)}
+${z?`<p style="text-align:center">${f.d?'Se abre solo el '+fecha(f.d)+'.':'Está cerrado hasta que se pueda.'}</p><button class="b p g" data-a="destapar">Ya podemos: abrir el frasco</button>`
+:`<button class="b p g" data-a="sortear" ${n?'':'disabled'}>Sacar un papelito</button><p class="m">${!listos.length?(dentro.length?'Por hoy no queda nada para sacar.':'Metan al menos una idea.'):n===listos.length?'Hay '+cuantos(n)+' en juego':`${n} de ${listos.length} pasan los filtros`}</p>`}</div>
+${!z&&listos.length>1?`<details ${Object.values(F).some(v=>v!=null)?'open':''} class="caja" id="filt"><summary class="t">Filtrar por plata, tiempo o lugar</summary><div style="margin-top:12px">${chips('g',PLATA)}${chips('h',TIEMPO)}${chips('l',LUGAR)}</div></details>`:''}
+<form class="add" data-f="agregar"><input id="nuevo" name="t" maxlength="120" required autocomplete="off" enterkeyhint="done" placeholder="Una idea nueva" aria-label="Una idea nueva"><button class="b p">Meter</button></form>
+<label class="chk"><input type="checkbox" id="sp" ${SP?'checked':''}>Que sea sorpresa para ${esc(pareja()?.n||'tu pareja')}</label>
+<ul class="lista">${dentro.map(papel).join('')}</ul>${esp.length?`<h2 class="sec">Todavía no se puede</h2><ul class="lista">${esp.map(papel).join('')}</ul>`:''}`}
+function vHist(){
+  const l=papeles().filter(p=>p.e).sort((a,b)=>(b.st||0)-(a.st||0)),g=e=>l.filter(p=>p.e===e);
+  const it=(p,x)=>`<li class="pap">${esc(p.t)}<small>${esc(p.fn||'')} · ${fecha(p.s)}</small>${Object.entries(p.n||{}).map(([u,t])=>`<small><b>${esc(nom(u))}:</b> ${esc(t)}</small>`).join('')}${Object.entries(p.ph||{}).map(([u,t])=>`<img data-foto="${esc(p.id)}/${esc(u)}|${esc(t)}" alt="Foto de ${esc(nom(u))}">`).join('')}<div class="fila">${x}</div></li>`;
+  const b=(a,p,t,c='')=>`<button class="b s ${c}" data-a="${a}" data-id="${esc(p.id)}">${t}</button>`;
+  return`<header class="top"><h1>Ya salieron</h1></header>${l.length?'':'<p>Todavía no salió nada. Lo que salga queda acá y no se repite.</p>'}
+${g('p').length?`<h2 class="sec">Para hacer</h2><ul class="lista">${g('p').map(p=>it(p,b('hecho',p,'Ya lo hicimos','p')+b('devolver',p,'Al final no'))).join('')}</ul>`:''}
+${g('h').length?`<h2 class="sec">Lo hicimos</h2><ul class="lista">${g('h').map(p=>it(p,b('hecho',p,p.n?.[yo]||p.ph?.[yo]?'Cambiar mi nota o foto':'Agregar nota o foto'))).join('')}</ul>`:''}`}
+
+function pintar(){
+  const n=$('#nuevo'),g=n&&{v:n.value,f:document.activeElement===n},fa=$('#filt')?.open;let h;
+  if(!cod)h=vInicio();
+  else if(error&&!D)h=`<div class="hero">${frasco(0,COL[0])}<h1>Papelitos</h1><p>${esc(error)}</p><button class="b" data-a="reintentar">Reintentar</button></div>`;
+  else if(!D)h=cargado?`<div class="hero">${frasco(0,COL[0])}<h1>No encontramos estos frascos</h1><p>Revisá que el enlace esté completo.</p><button class="b" data-a="salir">Volver al inicio</button></div>`:`<div class="hero">${frasco(6,COL[0])}<p>Abriendo los frascos…</p></div>`;
+  else if(!yo||!D.m?.[yo])h=vUnirse();
+  else{
+    if(V.f&&!D.f?.[V.f])V.f=null;
+    h=(error||(cargado&&!conectado)?`<p class="caja">${esc(error||'Sin conexión. Los cambios se mandan cuando vuelva, si no cerrás la app.')}</p>`:'')+(V.f?vFrasco({...D.f[V.f],id:V.f}):{frascos:vFrascos,luego:vLuego,hist:vHist}[V.t]())
+    +`<nav aria-label="Secciones">${[['frascos','Frascos'],['luego','Más adelante'],['hist','Ya salieron']].map(([k,t])=>`<button data-a="tab" data-v="${k}" ${V.t===k?'aria-current="page"':''}>${t}</button>`).join('')}</nav>`;
+  }
+  app.innerHTML=h;
+  if(g&&$('#nuevo')){$('#nuevo').value=g.v;if(g.f)$('#nuevo').focus({preventScroll:true})}
+  if(fa&&$('#filt'))$('#filt').open=true;
+  verFotos();pintarSorteo();
+}
+function pintarSorteo(){
+  const s=D?.s,ps=(s?.i||[]).map(x=>({...D.p?.[x.id],id:x.id,f:x.f})),on=!!(ps.length&&ps.every(p=>p.t)&&yo&&D.m?.[yo]);
+  if(!on){sor.className='';sor.innerHTML='';verSorteo='';app.inert=false;if(s&&cargado&&D.m?.[yo])ref.child('s').remove().catch(()=>{});return}
+  const quedan=ps.map(p=>enJuego(D,p.f,s.fl||{},usados(s)).length),ms=ents(D.m),k=JSON.stringify([s,ps.map(p=>p.t),quedan,ms.map(m=>m.n)]);if(k===verSorteo)return;
+  const antes=verSorteo?JSON.parse(verSorteo)[0].i.map(x=>x.id):[];verSorteo=k;app.inert=true;if(dlg.open)dlg.close();
+  const vs=s.v||{},libres=ms.filter(m=>!vs[m.id]),combo=ps.length>1;
+  sor.className='on'+(combo?' combo':'');
+  sor.innerHTML=`${frasco(quedan[0],'#FFD23F')}${ps.map((p,i)=>`<div class="cada"><div class="gran" ${antes.includes(p.id)?'style="animation:none"':''}>${combo||p.o?`<small>${esc([combo&&D.f?.[p.f]?.n,p.o&&'Sorpresa de '+nom(p.by)].filter(Boolean).join(' · '))}</small>`:''}${esc(p.t)}</div>${quedan[i]&&libres.length?`<div class="fila">${libres.map(m=>`<button class="b" data-a="vetar" data-u="${esc(m.id)}" data-id="${esc(p.id)}">Veta ${esc(m.n)}</button>`).join('')}</div>`:''}</div>`).join('')}
+<div class="ac"><button class="b p g" data-a="aceptar">Lo hacemos</button>${!libres.length?'<p>Ya usaron los vetos: esto es lo definitivo.</p>':!quedan.some(Boolean)?'<p>No queda otro para sacar, así que es este.</p>':libres.length<ms.length?`<p>${esc(ms.find(m=>vs[m.id]).n)} ya usó su veto.</p>`:''}</div>`;
+  if(antes.length)sor.querySelector('.ac').style.animation='none';
+  sor.querySelector('.ac button').focus({preventScroll:true});
+}
+
+/* Formularios en ventana */
+function abrirDlg(h,f){dlg.innerHTML=`<form data-f="${f}">${h}</form>`;if(!dlg.open)dlg.showModal()}
+const botones=(b='')=>`<div class="fila"><button class="b p">Guardar</button><button type="button" class="b" data-a="cerrar">Cancelar</button>${b}</div>`;
+let E={};
+const grupo=(k,ops,t)=>`<div class="t">${t}</div><div class="ch">${ops.map(([v,x])=>`<button type="button" data-a="op" data-k="${k}" data-v="${v}" aria-pressed="${String(E[k])===String(v)}">${x}</button>`).join('')}</div>`;
+const idx=a=>a.map((x,i)=>[i,x]);
+function dlgPapel(id){const p=D.p[id];if(!p)return;E={id,g:p.g,h:p.h,l:p.l,q:p.q?.t};
+  abrirDlg(`<h2>Editar papelito</h2><label>Qué dice<input id="et" name="t" maxlength="120" required value="${esc(p.t)}"></label>
+<label>Frasco<select id="ef" name="f">${frascos().map(f=>`<option value="${esc(f.id)}" ${f.id===p.f?'selected':''}>${esc(f.n)}${cerrado(f)?' (cerrado)':''}</option>`).join('')}</select></label>
+${grupo('g',idx(PLATA),'Plata')}${grupo('h',idx(TIEMPO),'Tiempo')}${grupo('l',idx(LUGAR),'Lugar')}${grupo('q',Object.entries(FALTA),'¿Falta algo para poder hacerlo?')}
+<label id="qf">Desde cuándo se puede<input id="eqf" type="date" name="qf" value="${esc(p.q?.f)}"></label><label id="qm">Cuánta plata, más o menos<input id="eqm" name="qm" maxlength="30" value="${esc(p.q?.m)}"></label>
+${botones(`<button type="button" class="b" data-a="borrarp">Borrar</button>`)}`,'papel');verQ()}
+function verQ(){if($('#qf')){$('#qf').hidden=E.q!=='fecha';$('#eqf').required=E.q==='fecha';$('#qm').hidden=E.q!=='plata'}}
+function dlgFrasco(id,z){const f=id?D.f[id]:{z,k:frascos().length};E={id,k:f.k||0,z:f.z?1:0};
+  abrirDlg(`<h2>${id?'Editar frasco':'Frasco nuevo'}</h2><label>Nombre<input id="fn" name="n" maxlength="30" required value="${esc(f.n)}" placeholder="${z?'Viajes, cuando nos mudemos…':'Postres, juegos, series…'}"></label>
+<div class="t">Color de la tapa</div><div class="ch">${COL.map((c,i)=>`<button type="button" data-a="op" data-k="k" data-v="${i}" aria-pressed="${E.k===i}" aria-label="Color ${i+1}"><span style="display:block;width:26px;height:26px;border-radius:50%;background:${c}"></span></button>`).join('')}</div>
+${grupo('z',[[0,'Para ahora'],[1,'Para más adelante']],'Cuándo')}<label id="fd">Se abre solo el día (opcional)<input id="fdi" type="date" name="d" value="${esc(f.d)}"></label>${botones(id?`<button type="button" class="b" data-a="borrarf">Borrar</button>`:'')}`,'frasco');verZ()}
+function verZ(){if($('#fd'))$('#fd').hidden=!+E.z}
+
+/* Acciones */
+async function sacar(fs,filtros){const fl=Object.fromEntries(['g','h','l'].filter(k=>filtros[k]!=null).map(k=>[k,filtros[k]])),mio=rid(8);let faltan=false;
+  const r=await tx(d=>{if(d.s)return d;const i=fs.map(f=>{const l=enJuego(d,f,fl);return l.length?{f,id:elegir(l).id}:null});faltan=i.includes(null);if(!faltan)d.s={i,fl,k:mio};return d});
+  if(faltan)aviso('Algún frasco no tiene nada con esos filtros');else if(r?.snapshot.val()?.s?.k===mio)avisar('sorteo')}
+const A={
+  tab(b){V={t:b.dataset.v,f:null};F={};scrollTo(0,0);pintar()},
+  abrir(b){V.f=b.dataset.id;F={};scrollTo(0,0);pintar()},
+  volver(){V.f=null;F={};pintar()},
+  reintentar(){escuchar()},
+  sininst(){ls.set('sininst','1');pintar()},
+  soy(b){entrar(cod,b.dataset.id)},
+  salir(b){if(D&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocá de nuevo para salir';return}if(ref&&yo&&D?.m?.[yo])ref.child(`m/${yo}/on`).remove().catch(()=>{});ls.del('copia-'+cod);ls.del('cod');ls.del('yo');cod=yo=null;V={t:'frascos',f:null};fotos.clear();history.replaceState(null,'',location.pathname);if(dlg.open)dlg.close();escuchar()},
+  async invitar(){const url=invitar();if(navigator.share)try{await navigator.share({title:'Papelitos',url});return}catch(e){if(e.name==='AbortError')return}
+    try{await navigator.clipboard.writeText(url);aviso('Enlace copiado')}catch{abrirDlg(`<h2>Enlace para tu pareja</h2><label>Copialo y mandalo<input id="li" readonly value="${esc(url)}"></label><button type="button" class="b" data-a="cerrar">Cerrar</button>`,'nada')}},
+  ajustes(){abrirDlg(`<h2>Ajustes</h2><label>Tu nombre<input id="an" name="n" maxlength="20" required value="${esc(nom(yo))}"></label>${botones()}<p class="m" style="margin:20px 0 10px">Quien tenga el enlace puede ver y cambiar todo. Mandáselo solo a tu pareja.</p><div class="fila"><button type="button" class="b" data-a="invitar">Mandar el enlace</button><button type="button" class="b" data-a="salir">Salir en este celu</button></div>${AVISOS?'<div id="avz" style="margin-top:20px"></div>':''}`,'ajustes');A.verAvisos()},
+  async verAvisos(){if(!AVISOS)return;const ios=/iPhone|iPad/.test(navigator.userAgent),su=await suscripcion().catch(()=>null),z=$('#avz');if(!z)return;
+    z.innerHTML=`<p class="t" style="margin-bottom:8px">Avisos en este celu</p>`+(!puedePush||ios&&!navigator.standalone?`<p class="m">${ios?'Para activarlos, abrí la app desde el ícono de inicio.':'Este navegador no los permite.'}</p>`:Notification.permission==='denied'?'<p class="m">Están bloqueados. Se habilitan en los ajustes del celu.</p>':`<button type="button" class="b" data-a="${su?'avisosNo':'avisosSi'}">${su?'Desactivar':'Activar'}</button>`)},
+  async avisosSi(b){b.disabled=true;try{if(await Notification.requestPermission()!=='granted')return A.verAvisos();
+    const g=await navigator.serviceWorker.ready,k=await fetch(AVISOS+'/clave').then(r=>{if(!r.ok)throw Error('clave');return r.text()}),su=await g.pushManager.getSubscription()||await g.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(k)});
+    const r=await post('/suscribir',{sub:su.toJSON()});if(!r.ok){await su.unsubscribe();throw Error('alta '+r.status)}aviso('Avisos activados')}catch(e){console.error(e);aviso('No se pudieron activar los avisos')}A.verAvisos()},
+  async avisosNo(b){b.disabled=true;try{const su=await suscripcion();if(su)await su.unsubscribe();await post('/baja',{});aviso('Avisos desactivados')}catch(e){console.error(e)}A.verAvisos()},
+  combo(){E={fs:conAlgo().slice(0,3).map(f=>f.id)};abrirDlg(`<h2>Armar un combo</h2><p style="margin-bottom:14px">Sale un papelito de cada frasco que elijan.</p><div class="ch">${conAlgo().map(f=>`<button type="button" data-a="enCombo" data-id="${esc(f.id)}" aria-pressed="${E.fs.includes(f.id)}">${esc(f.n)}</button>`).join('')}</div>${grupo('g',PLATA.map((x,i)=>[i,i?'Hasta '+x.toLowerCase():x]),'Plata')}${grupo('l',idx(LUGAR),'Lugar')}<div class="fila"><button class="b p">Sacar el combo</button><button type="button" class="b" data-a="cerrar">Cancelar</button></div>`,'combo')},
+  enCombo(b){const id=b.dataset.id,x=E.fs.includes(id);E.fs=x?E.fs.filter(y=>y!==id):[...E.fs,id];b.setAttribute('aria-pressed',!x)},
+  cerrar(){dlg.close()},
+  op(b){const{k,v}=b.dataset,n=k==='q'?v:+v;E[k]=E[k]===n&&!'kz'.includes(k)?null:n;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b&&E[k]!=null));verQ();verZ()},
+  filtro(b){const{k,v}=b.dataset;F[k]=F[k]===+v?null:+v;pintar()},
+  papel(b){if(oculta(D.p[b.dataset.id]))return aviso('Es sorpresa: se lee cuando salga');dlgPapel(b.dataset.id)},
+  nuevof(){dlgFrasco()},nuevofz(){dlgFrasco(null,true)},editarf(){dlgFrasco(V.f)},
+  borrarp(b){if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='¿Seguro? Borrar';return}up({['p/'+E.id]:null});dlg.close()},
+  borrarf(b){const ps=papeles().filter(p=>p.f===E.id&&!p.e);if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent=ps.length?`Borrar con ${cuantos(ps.length)}`:'¿Seguro? Borrar';return}
+    const o={['f/'+E.id]:null};ps.forEach(p=>o['p/'+p.id]=null);up(o);V.f=null;dlg.close()},
+  destapar(){V.t='frascos';up({[`f/${V.f}/z`]:null,[`f/${V.f}/d`]:null});aviso('¡Frasco abierto!')},
+  sepuede(b){up({[`p/${b.dataset.id}/q`]:null});aviso('Ya entra en el sorteo')},
+  todavia(b){up({[`p/${b.dataset.id}/r`]:Date.now()})},
+  sortear(){return sacar([V.f],F)},
+  async vetar(b){const{u,id}=b.dataset;
+    await tx(d=>{const s=d.s,it=s?.i.find(x=>x.id===id);if(!it||s.v?.[u])return d;const l=enJuego(d,it.f,s.fl||{},usados(s));if(!l.length)return d;d.p[id].w=hoy();d.p[id].o=null;(s.v??={})[u]=id;it.id=elegir(l).id;return d})},
+  async aceptar(){const k=JSON.stringify(D.s?.i);V={t:'frascos',f:null};
+    const r=await tx(d=>{if(!d.s||JSON.stringify(d.s.i)!==k)return d;const st=Date.now();d.s.i.forEach(({id})=>{const p=d.p[id];p.e='p';p.s=hoy();p.st=st;p.fn=d.f?.[p.f]?.n||''});d.s=null;return d});if(r?.committed&&!r.snapshot.val()?.s)avisar('plan')},
+  devolver(b){const id=b.dataset.id,p=D.p[id];if(!D.f?.[p.f]){const f=frascos()[0];if(!f)return aviso('Primero creá un frasco');p.f=f.id}
+    const k='p/'+id+'/';up({[k+'e']:null,[k+'s']:null,[k+'st']:null,[k+'o']:null,[k+'fn']:null,[k+'f']:p.f});aviso('Volvió al frasco')},
+  hecho(b){const p=D.p[b.dataset.id];E={id:b.dataset.id};abrirDlg(`<h2>${esc(p.t)}</h2><label>¿Cómo estuvo? (opcional)<textarea id="no" name="n" rows="3" maxlength="400">${esc(p.n?.[yo])}</textarea></label><label>${p.ph?.[yo]?'Cambiar mi foto':'Foto (opcional)'}<input id="fo" type="file" accept="image/*"></label>${botones(p.ph?.[yo]?'<button type="button" class="b" data-a="sinfoto">Quitar mi foto</button>':'')}`,'hecho')},
+  async sinfoto(){const id=E.id;await up({[`p/${id}/ph/${yo}`]:null});db.ref(BASE+`fotos/${cod}/${id}/${yo}`).remove().catch(falla);dlg.close()}
+};
+const Fm={
+  async crear(d){if(!db)return aviso('No hay conexión');const c=rid(24),u=rid(10),f={};['Comida','Pelis','Salidas'].forEach((n,i)=>f['f'+rid(8)]={n,k:i,o:i});f['f'+rid(8)]={n:'Cuando se pueda',k:4,o:3,z:true};
+    try{await db.ref(BASE+'p/'+c).set({m:{[u]:{n:d.n}},f});entrar(c,u)}catch(e){console.error(e);aviso(/permission/i.test(e.message+e.code)?'Falta publicar las reglas nuevas en Firebase.':'No se pudo crear. Probá de nuevo.')}},
+  pegar(d){let c;try{c=new URL(d.u.trim()).searchParams.get('p')}catch{}if(!okCod(c))return aviso('Ese enlace no parece completo');cod=c;yo=null;history.replaceState(null,'','?p='+c);escuchar()},
+  async unirse(d){const u=rid(10);const r=await ref.child('m').transaction(m=>{m=m||{};if(Object.keys(m).length>=2)return;m[u]={n:d.n};return m}).catch(falla);if(r?.committed)entrar(cod,u);else if(r)aviso('Ya hay dos personas en estos frascos')},
+  async agregar(d,f){const y=papeles().find(p=>!oculta(p)&&norm(p.t)===norm(d.t)&&(p.f===V.f||p.e));
+    if(y)return aviso(y.e?`Eso ya salió el ${fecha(y.s)}`:'Eso ya está en el frasco');
+    const o=SP;SP=false;f.reset();await up({['p/p'+rid(12)]:{t:d.t,f:V.f,by:yo,c:Date.now(),...(o&&{o:true})}});if(o)avisar('sorpresa')},
+  papel(d){const p=D.p?.[E.id];if(!p)return dlg.close();const k='p/'+E.id+'/',q=!E.q?null:{t:E.q,...(E.q==='fecha'&&{f:d.qf}),...(E.q==='plata'&&d.qm&&{m:d.qm})};
+    up({[k+'t']:d.t,[k+'f']:d.f,[k+'g']:E.g??null,[k+'h']:E.h??null,[k+'l']:E.l??null,[k+'q']:q});dlg.close()},
+  frasco(d){const id=E.id||'f'+rid(8),k='f/'+id+'/',o=E.id?D.f[id]?.o||0:Math.max(-1,...frascos().map(f=>f.o||0))+1;
+    up({[k+'n']:d.n,[k+'k']:+E.k,[k+'o']:o,[k+'z']:+E.z?true:null,[k+'d']:+E.z&&d.d?d.d:null});dlg.close();if(!E.id){V={t:+E.z?'luego':'frascos',f:null};pintar()}},
+  ajustes(d){up({[`m/${yo}/n`]:d.n});dlg.close()},
+  combo(){if(E.fs.length<2)return aviso('Elijan al menos dos frascos');const e=E;dlg.close();return sacar(e.fs,e)},
+  async hecho(d){const id=E.id,k='p/'+id+'/',o={[k+'e']:'h',[`${k}n/${yo}`]:d.n||null},file=$('#fo').files[0],b=dlg.querySelector('.b.p');
+    if(file){b.disabled=true;b.textContent='Subiendo la foto…';try{const t=Date.now(),j=await achicar(file);await db.ref(BASE+`fotos/${cod}/${id}/${yo}`).set(j);fotos.set(`${id}/${yo}|${t}`,j);o[`${k}ph/${yo}`]=t}catch(e){console.error(e);b.disabled=false;b.textContent='Guardar';return aviso('No se pudo subir la foto')}}
+    if(D.p[id]?.e==='p'){o[k+'s']=hoy();o[k+'st']=Date.now()}up(o);dlg.close()},
+  nada(){}
+};
+document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b)});
+document.addEventListener('change',e=>{if(e.target.id==='sp')SP=e.target.checked});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));
+  if(['crear','unirse','frasco','ajustes'].includes(f.dataset.f)&&!d.n||['agregar','papel'].includes(f.dataset.f)&&!d.t)return aviso('Falta completar el texto');Fm[f.dataset.f]?.(d,f)});
+/* Al volver a la app puede haber cambiado el día. */
+document.addEventListener('visibilitychange',()=>{presencia();if(!document.hidden)pintar()});
+
+/* Va al final: Firebase puede avisar en el acto y pintar() necesita todo definido. */
+try{if(window.firebase){db=firebase.initializeApp(CFG).database();db.ref('.info/connected').on('value',s=>{conectado=!!s.val();presencia();pintar()})}}catch(e){console.error(e)}
+if(cod&&yo)entrar(cod,yo);else escuchar();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
