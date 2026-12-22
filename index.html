@@ -107,6 +107,20 @@ dialog.comp{background:none;color:#fff;margin:0 auto;max-height:100dvh;border-ra
 #av{position:fixed;left:50%;translate:-50% 0;bottom:calc(var(--nav) + 14px);margin:0;border:0;background:#fff;color:var(--ink);padding:13px 20px;border-radius:16px;z-index:30;width:max-content;max-width:88vw;font-weight:600;box-shadow:0 6px 0 #0000003d;animation:sube .35s var(--reb)}#av:empty{display:none}
 @media(max-height:620px){#mundo{grid-template-rows:auto auto auto minmax(110px,1fr) auto;min-height:440px}.cab{padding-top:8px}.cab h1{font-size:30px}.cinta{padding-top:8px}.acc{padding:4px var(--g) 12px;gap:4px}.pri .b{min-height:50px}}
 @media(max-width:350px){.pri .b{font-size:17px}.pri{gap:10px}}
+/* Compu: texto y acciones a la izquierda, frasco enorme a la derecha */
+@media(min-width:900px){
+:root{--g:clamp(32px,4vw,72px)}
+#mundo{max-width:none;min-height:520px;grid-template-columns:minmax(380px,5fr) 7fr;grid-template-rows:auto 1fr auto auto auto 1.15fr;padding-top:24px}#mundo::before{height:calc(var(--nav) + 15vh)}
+.tira{grid-area:1/1/2/3}.cab{grid-area:3/1;padding:0 0 0 var(--g)}.cinta{grid-area:4/1;padding:22px 0 0 var(--g)}.cinta:empty{padding:0}.acc{grid-area:5/1;max-width:none;margin:0;padding:26px 0 0 var(--g);gap:16px}
+#mundo .cab h1{font-size:clamp(56px,7.2vw,124px);line-height:.95}.cab p{font-size:22px;margin-top:12px}.cab .ico{margin-top:14px}
+.sec2{justify-content:flex-start;margin-left:-12px;order:2}.sec2 button{font-size:18px}.pri .b,.b.sol{min-height:72px;font-size:22px}
+#pista{grid-area:2/2/7/3;padding-bottom:5vh;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}#pista:has(.arde){-webkit-mask:none;mask:none}#nada{grid-area:2/2/7/3;font-size:20px}
+.jarra{height:min(100cqh,112cqw,900px)}.slide::before{height:min(100%,90cqw);bottom:0}
+nav button{font-size:16px;grid-auto-flow:column;grid-auto-columns:max-content;justify-content:center;gap:10px;align-items:center}
+#app{max-width:1500px;padding-top:44px}#app h1{font-size:clamp(56px,6vw,96px)}.muro{columns:4 290px;column-gap:28px}.sec{font-size:30px}
+#app:has(#demo){min-height:100dvh;display:grid;grid-template-columns:1.25fr minmax(360px,1fr);grid-template-rows:1fr auto auto 1fr;gap:0 6vw;padding-block:32px}#app:has(#demo):not(:has(.caja)){grid-template-columns:1fr}#app:has(#demo) .hero+.caja{grid-area:2/2}#app:has(#demo) .caja+.caja{grid-area:3/2}#app:has(#demo) .hero{grid-row:1/5;margin:0;align-self:center}#app .hero .jarra{height:min(56vh,620px)}#app .hero h1{font-size:clamp(72px,8vw,132px)}.hero p{font-size:21px}#app:has(#demo) .caja{align-self:center;padding:28px}#app:has(#demo)>.b{align-self:center}
+.cada,#sorteo .ac{width:min(100%,680px)}#sorteo:not(.combo) .gran{min-height:300px;font-size:84px}.combo .gran{min-height:150px;font-size:48px}
+dialog.comp{max-width:680px}.nota textarea{height:230px;font-size:46px;padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,::backdrop{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -131,7 +145,7 @@ dialog.comp{background:none;color:#fff;margin:0 auto;max-height:100dvh;border-ra
 const CFG={apiKey:'AIzaSyA4eJFQNwngSGmouhi1ji-E9A2_zJFCGOI',authDomain:'pipiland-juegos.firebaseapp.com',databaseURL:'https://pipiland-juegos-default-rtdb.firebaseio.com',projectId:'pipiland-juegos',appId:'1:492657050983:web:b540a66f604d70ba301bc2'};
 const BASE='papelitos/';
 /* Dirección del servidor de avisos (carpeta avisos/). Vacía, la app esconde los avisos. */
-const AVISOS='';
+const AVISOS='https://papelitos-avisos.papelitos-app.workers.dev';
 
 const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg'),sor=$('#sorteo');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -260,7 +274,7 @@ let llamas=[],soplete=null;const luz={};
 const TONOS={azul:['30,90,255','60,160,255','130,215,255'],rojo:['255,48,10','255,96,16','255,176,50']};
 function brillo(c){if(luz[c])return luz[c];const e=document.createElement('canvas');e.width=e.height=64;const x=e.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,`rgba(${c},.75)`);g.addColorStop(.35,`rgba(${c},.32)`);g.addColorStop(1,`rgba(${c},0)`);x.fillStyle=g;x.fillRect(0,0,64,64);return luz[c]=e}
 /* Cada llama nace ancha en la boca, se afina hacia el centro y ondula al subir. */
-const llama=(x,y,tono,a,f=1)=>{const l=TONOS[tono],o=(Math.random()+Math.random()-1)*.5*a;llamas.push({x:x+o,y:y+Math.random()*8,ox:x,vx:o*.012,vy:-(2.2+Math.random()*4.6)*f,s:a*(.1+Math.random()*.15),t:0,m:20+Math.random()*30,c:l[Math.random()<.5?0:Math.random()<.6?1:2],z:Math.random()*6})};
+const llama=(x,y,tono,a,f=1)=>{const l=TONOS[tono],o=(Math.random()+Math.random()-1)*.5*a;llamas.push({x:x+o,y:y+Math.random()*8,ox:x,vx:o*.012,vy:-(2.2+Math.random()*4.6)*f*Math.max(1,a/150),s:a*(.1+Math.random()*.15),t:0,m:20+Math.random()*30,c:l[Math.random()<.5?0:Math.random()<.6?1:2],z:Math.random()*6})};
 function chispas(x,y,n,tono='rojo'){if(QUIETO.matches)return;for(let i=0;i<n;i++){const a=Math.random()*6.3,v=2+Math.random()*9;llamas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-3,s:5+Math.random()*8,t:0,m:40+Math.random()*50,c:TONOS[tono][i%3],ch:true})}marcha()}
 function fuego(x){x.globalCompositeOperation='lighter';
   if(soplete){for(let i=0;i<(soplete.f>1?11:8);i++)llama(soplete.x,soplete.y+6,soplete.tono,soplete.a,soplete.f)}
@@ -550,6 +564,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Obj
   if(['crear','unirse','frasco','ajustes'].includes(f.dataset.f)&&!d.n||['agregar','papel'].includes(f.dataset.f)&&!d.t)return aviso('Falta completar el texto');Fm[f.dataset.f]?.(d,f,e.submitter)});
 /* Enter mete la idea: un papelito es una sola frase. */
 document.addEventListener('keydown',e=>{if(e.target.id==='nuevo'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit($('#meter'))}});
+document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(!d||mundo.hidden||mundo.inert||dlg.open)return;const l=deTab(),f=l[l.findIndex(x=>x.id===V.f)+d];if(f){e.preventDefault();ir(f.id)}});
 /* Al volver a la app puede haber cambiado el día. */
 dlg.addEventListener('close',()=>{hojaV='';document.body.append($('#av'))});
 document.addEventListener('visibilitychange',()=>{presencia();if(!document.hidden)pintar()});
