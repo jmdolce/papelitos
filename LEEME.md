@@ -1,6 +1,11 @@
 # Papelitos
 
-App para decidir de a dos: frascos con ideas, y la app saca una. Es un solo `index.html`, sin build ni dependencias que instalar.
+App para decidir de a dos: frascos con ideas, y la app saca una. Sin build ni dependencias que instalar.
+
+- `index.html`: la app.
+- `mundo3d.js`: el escenario en 3D (frascos, velas, fuego). Baja la calidad sola si el celu no llega; `?calidad=0`, `1` o `2` la fuerza.
+- `sonido.js`: los sonidos, generados en el momento.
+- `vendor/`: Three.js 0.170 (licencia MIT). Si se actualiza, hay que cambiar el nombre de la caché en `sw.js`.
 
 ## Reglas del sorteo
 

@@ -1,15 +1,18 @@
-/* Primero la red, así cada cambio publicado se ve al abrir. Sin señal, abre la última copia.
-   La página se guarda sin parámetros para no dejar el código de la pareja en la caché. */
-const C = 'papelitos-1';
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.add('./'))); });
-self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+/* Primero la red, revalidando, así cada cambio publicado se ve al abrir y los archivos son de la misma versión.
+   Sin señal, abre la última copia. La página se guarda sin parámetros para no dejar el código en la caché. */
+const C = 'papelitos-2', TODO = ['./', 'mundo3d.js', 'sonido.js', 'vendor/three.module.min.js'];
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(TODO))); });
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('papelitos-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
-  const r = e.request;
-  if (r.method !== 'GET' || r.mode !== 'navigate') return;
-  e.respondWith(fetch(r).then(x => {
-    if (x.ok) { const y = x.clone(); e.waitUntil(caches.open(C).then(c => c.put('./', y))); }
+  const r = e.request, u = new URL(r.url), pagina = r.mode === 'navigate';
+  if (r.method !== 'GET' || u.origin !== location.origin || !pagina && !u.pathname.endsWith('.js')) return;
+  const clave = pagina ? './' : r.url;
+  /* Three.js no cambia: sale directo de la copia. */
+  const red = () => fetch(r.url, { cache: 'no-cache' }).then(x => {
+    if (x.ok) { const y = x.clone(); e.waitUntil(caches.open(C).then(c => c.put(clave, y))); }
     return x;
-  }).catch(() => caches.match('./')));
+  });
+  e.respondWith(u.pathname.includes('/vendor/') ? caches.match(clave).then(x => x || red()) : red().catch(() => caches.match(clave)));
 });
 self.addEventListener('push', e => {
   let d = {};
