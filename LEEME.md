@@ -3,7 +3,8 @@
 App para decidir de a dos: frascos con ideas, y la app saca una. Sin build ni dependencias que instalar.
 
 - `index.html`: la app.
-- `mundo3d.js`: el escenario en 3D (frascos, velas, fuego). Baja la calidad sola si el celu no llega; `?calidad=0`, `1` o `2` la fuerza.
+- `mundo3d.js`: el escenario en 3D (frascos, velas, bruma). Baja la calidad sola si el celu no llega; `?calidad=0`, `1` o `2` la fuerza.
+- `arte/`: la pared, las velas, los libros, el sobre y el lacre, renderizados. Los que terminan en `_on` y `_off` son la misma imagen con las velas prendidas y apagadas. Si se cambia alguno, hay que cambiar el nombre de la caché en `sw.js`.
 - `sonido.js`: los sonidos, generados en el momento.
 - `vendor/`: Three.js 0.170 (licencia MIT). Si se actualiza, hay que cambiar el nombre de la caché en `sw.js`.
 

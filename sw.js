@@ -1,11 +1,11 @@
 /* Primero la red, revalidando, así cada cambio publicado se ve al abrir y los archivos son de la misma versión.
    Sin señal, abre la última copia. La página se guarda sin parámetros para no dejar el código en la caché. */
-const C = 'papelitos-2', TODO = ['./', 'mundo3d.js', 'sonido.js', 'vendor/three.module.min.js'];
+const C = 'papelitos-3', TODO = ['./', 'mundo3d.js', 'sonido.js', 'vendor/three.module.min.js', ...['pared_off', 'pared_on', 'velas_off', 'velas_on', 'candelabro_off', 'candelabro_on', 'libros_off', 'libros_on', 'mesa', 'pergamino', 'sobre', 'solapa', 'sello', 'boton'].map(n => `arte/${n}.webp`)];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(TODO))); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(l => Promise.all(l.filter(k => k.startsWith('papelitos-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
   const r = e.request, u = new URL(r.url), pagina = r.mode === 'navigate';
-  if (r.method !== 'GET' || u.origin !== location.origin || !pagina && !u.pathname.endsWith('.js')) return;
+  if (r.method !== 'GET' || u.origin !== location.origin || !pagina && !/\.(js|webp)$/.test(u.pathname)) return;
   const clave = pagina ? './' : r.url;
   /* Three.js no cambia: sale directo de la copia. */
   const red = () => fetch(r.url, { cache: 'no-cache' }).then(x => {

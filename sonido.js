@@ -1,4 +1,4 @@
-/* Sonidos hechos con código: vidrio, papel, fuego y campanitas. Sin archivos. */
+/* Sonidos hechos con código: vidrio, papel, bruma y campanitas. Sin archivos. */
 let C = null, sal = null, ruido = null, fuegoN = null, mudo = false;
 export function silencio(x) { mudo = x; if (sal) sal.gain.setTargetAtTime(x ? 0 : .75, C.currentTime, .05); if (x) fuego(null); }
 /* iPhone solo deja sonar después de un toque */
@@ -19,12 +19,13 @@ export const son = {
   campanas() { if (!vale()) return;[523, 659, 784, 1047, 1319].forEach((f, i) => { tono(f, .1, 2.2, i * .085); tono(f * 2.01, .035, 1.4, i * .085); }); },
   sello() { if (!vale()) return; tono(74, .7, .35); tono(52, .5, .45); soplo(500, .7, .5, .12); son.acorde(); },
   acorde() { [392, 494, 587, 784, 988].forEach((f, i) => tono(f, .075, 2.6, .16 + i * .05, 'triangle')); },
+  quiebre() { if (!vale()) return; soplo(2100, 1.4, .5, .05); soplo(900, 1, .45, .09, .02); tono(180, .16, .09); soplo(3600, 1.2, .2, .06, .07); },
   candado() { if (!vale()) return;[640, 1130, 1710].forEach((f, i) => tono(f, .16 / (i + 1), .35, 0, 'triangle')); soplo(3800, 1, .3, .08); son.campanas(); },
   fosforo() { if (!vale()) return; soplo(5200, .6, .5, .35, 0, 2200); soplo(900, .5, .3, .9, .25, 380); },
   nacer() { if (!vale()) return; soplo(260, .8, .6, 1.5, 0, 900); tono(220, .06, 1.7); tono(330, .05, 1.5, .3); tono(440, .05, 1.3, .7); }
 };
 export function fuego(tono_) {
   if (!C) return; const t = C.currentTime; if (!tono_ || mudo) { if (fuegoN) { const n = fuegoN; fuegoN = null; n.g.gain.setTargetAtTime(0, t, .22); clearInterval(n.i); setTimeout(() => n.s.stop(), 1600); } return; }
-  if (!vale()) return; if (!fuegoN) { const s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(); s.buffer = ruido; s.loop = true; b.type = 'lowpass'; b.frequency.value = 240; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(sal); s.start(); fuegoN = { s, b, g, i: setInterval(() => vale() && Math.random() < .6 && soplo(1500 + Math.random() * 3500, 2, .2, .035), 70) }; }
-  fuegoN.g.gain.setTargetAtTime(tono_ === 'azul' ? .8 : 1.5, t, .15); fuegoN.b.frequency.setTargetAtTime(tono_ === 'azul' ? 420 : 1100, t, .12); if (tono_ === 'rojo') soplo(200, .6, 1, .7, 0, 1300);
+  if (!vale()) return; if (!fuegoN) { const s = C.createBufferSource(), b = C.createBiquadFilter(), g = C.createGain(); s.buffer = ruido; s.loop = true; b.type = 'lowpass'; b.frequency.value = 240; g.gain.value = 0; s.connect(b); b.connect(g); g.connect(sal); s.start(); fuegoN = { s, b, g, i: setInterval(() => vale() && Math.random() < .35 && tono(1100 + Math.random() * 1500, .012, 1.4), 150) }; }
+  fuegoN.g.gain.setTargetAtTime(tono_ === 'azul' ? .5 : .8, t, .15); fuegoN.b.frequency.setTargetAtTime(tono_ === 'azul' ? 420 : 1100, t, .12); if (tono_ === 'rojo') soplo(260, .6, .5, 1.4, 0, 900);
 }
