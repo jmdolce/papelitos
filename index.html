@@ -156,6 +156,46 @@ dialog::backdrop{background:#0B0716a8}.pap{background:#FFF7E2;box-shadow:0 2px 0
 #prologo .b{opacity:0;pointer-events:none;transition:opacity .6s;z-index:3;width:min(100%,430px)}#prologo.fin .b{opacity:1;pointer-events:auto}#prologo.fin{background:#0B0716b0}
 .esc3d{pointer-events:none}
 @media(min-width:900px){#mundo::before{height:auto!important;background:linear-gradient(90deg,#0B0716e6,#0B0716a6 34%,#0B071600 58%),linear-gradient(#0B071600 74%,#0B0716d9)}#mundo .cab h1{font-size:clamp(72px,8.6vw,150px)}#pista{-webkit-mask:none;mask:none;padding-bottom:3vh}#app .hero .esc3d{height:min(58vh,640px)}#app .hero h1{font-size:clamp(90px,10vw,160px)}.sec{font-size:36px}}
+/* ===== Terminación ===== */
+#fx{z-index:20}#mundo::before{background:linear-gradient(#0B0716d9,#0B071680 13%,#0B071600 30%,#0B071600 70%,#0B071699 88%,#0B0716e6)}
+/* Los nombres de los frascos son el título: un solo renglón que se desliza */
+@media(max-width:899px){
+.tira{align-items:center}.tira>div{gap:20px;align-items:center}
+.chip{background:none;border:0;padding:0;border-radius:8px;min-height:52px;font:400 34px/1.1 var(--tit);color:#FBEFD6;opacity:.62;text-shadow:0 2px 14px #0B0716,0 0 3px #0B0716;transition:opacity .3s,transform .15s}.chip[aria-current=true]{background:none;color:#FFF3D6;opacity:1}
+.chip[data-a^=nuevof]{width:44px;min-height:44px;height:44px;flex:none;justify-content:center;border-radius:50%;border:1px solid #f2c26166;opacity:1;color:#F2C261}.chip[data-a^=nuevof] span{display:none}
+.cab{padding-top:0;align-items:center}.cab h1.tit{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.cab .ico{background:none;border-color:#0000;margin-right:0}}
+.cab p{color:#EBD9BE}
+.cin{background:#1a1130d1;color:#FBEFD6;border:1px solid #f2c26147;border-radius:16px;min-height:52px;padding:6px 8px 6px 16px;box-shadow:0 6px 20px #0006;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.cin b{color:#F2C261}.ver{flex:none;min-height:40px;display:grid;place-items:center;padding:0 12px;color:#F2C261;font-weight:700}.cin .b.s.p{background:#F2C261;color:var(--ink)}
+.sec2 button{color:#EBD9BE}.sec2 .i{color:#F2C261}.sec2 .on .i{color:inherit}
+.pri .b:not(.sol){background:#1a1130d1;color:#FBEFD6;border:1px solid #f2c2616b;box-shadow:none}
+.pri .b.sol,.b.sol{background:linear-gradient(#FFE09A,#E9B050 60%,#D4942F);box-shadow:inset 0 1px 0 #fff6d8,0 3px 0 #7c4c12,0 10px 30px #f2a93a4d}.pri .b.sol:disabled{background:#2c2138;color:#b9a5b5;box-shadow:none}
+nav{background:#0d0819;border-color:#f2c2611f}
+/* Escribir: queda la nota sola sobre el frasco */
+.tira,.cab,.cinta,.acc{transition:opacity .3s}body:has(dialog.comp[open]) :is(.tira,.cab,.cinta,.acc,nav){opacity:0}
+dialog.comp::backdrop{background:linear-gradient(#0B0716e0,#0B0716a6 60%,#0B071666)}
+.nota{border-radius:3px;rotate:-.8deg;background:repeating-linear-gradient(#0000 0 41px,#9a5f2a38 41px 42px) 0 27px,radial-gradient(circle at 40% 20%,#FFF8E4,#F8E6BC 70%,#EACB90);box-shadow:0 1px 0 #fff9 inset,0 18px 40px #000a}.nota textarea{height:196px;padding:27px 24px;font-size:33px;line-height:42px}.nota textarea::placeholder{color:#8a6a4c;opacity:1}
+.comp .chk{margin:16px 0 12px}.comp .fila{margin-top:10px}.comp .fila .b{background:none;color:#FBEFD6;border:1px solid #f2c26155;white-space:nowrap}.comp .fila .b[data-a]{border-color:#0000}
+.chk input{-webkit-appearance:none;appearance:none;padding:0;width:28px;min-height:28px;height:28px;border-radius:9px;border:2px solid #a8763f;background:#FFF9EA;display:grid;place-items:center;cursor:pointer}.chk input:checked{background:var(--acc);border-color:var(--acc)}.chk input:checked::after{content:"";width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;rotate:42deg;translate:0 -2px}.comp .chk input{background:#1a1130;border-color:#F2C261}.comp .chk input:checked{background:#F2C261}.comp .chk input:checked::after{border-color:var(--ink)}
+.pap{border-radius:3px;box-shadow:0 1px 0 #fff inset,0 2px 6px #7a4a2438}
+/* Álbum */
+.alb p{margin-top:8px;color:#EBD9BE}#app.recuerdos::before{background:linear-gradient(#0B0716c7,#0B0716eb 40%)}
+.sec{color:#F2C261}.mes{display:flex;align-items:center;gap:16px}.mes::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f2c26166,#0000)}
+.tickets,.album{list-style:none;margin:0;padding:0;display:grid;gap:16px}.tickets{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.ticket{background:#1a1130e6;border:1px solid #f2c26147;border-radius:16px;padding:18px}.ticket p{font:28px/1.12 var(--mano);overflow-wrap:anywhere}.ticket small{display:block;font-size:16px;color:#D9C4B4;margin-top:6px}.ticket .fila{margin-top:16px}.ticket .b:not(.p){background:none;color:#FBEFD6;border:1px solid #f2c26155}
+.album{grid-template-columns:repeat(2,1fr);grid-auto-flow:dense;gap:22px 16px;align-items:start}
+.mem{position:relative;background:linear-gradient(170deg,#FFF9EA,#F7E7C4);color:var(--ink);padding:18px 14px 6px;border-radius:3px;box-shadow:0 14px 30px #000a;rotate:-1.2deg;overflow-wrap:anywhere}.mem:nth-child(3n+2){rotate:1.1deg}.mem:nth-child(3n){rotate:-.5deg}
+.mem::before{content:"";position:absolute;z-index:1;top:-10px;left:50%;width:74px;height:22px;translate:-50%;rotate:-2deg;background:#e8b45acc;box-shadow:0 1px 3px #0004}.mem:nth-child(even)::before{background:#c9798acc;rotate:3deg}
+.mem p{font:25px/1.1 var(--mano)}.mem small{display:block;font-size:15px;line-height:1.3;color:var(--mute);margin-top:6px}
+.mem.con{grid-column:span 2;padding:14px 14px 6px}.mem.con p{font-size:30px;margin-top:14px}.fotos{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}.fotos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#E6D2AC;border-radius:2px}.fotos img:not(:only-child){aspect-ratio:3/4}
+.mem blockquote{margin:10px 0 0;font-size:17px;line-height:1.35}.mem cite{display:block;font-style:normal;font-size:15px;color:var(--mute)}.mem cite::before{content:"— "}
+.mem.sola{grid-column:span 2}.ed{padding:0;display:flex;align-items:center;gap:8px;min-height:44px;margin-top:4px;font-size:15px;font-weight:700;line-height:1.15;text-align:left;color:var(--acc)}.ed .i{width:18px;height:18px}.mem :focus-visible{outline-color:var(--acc)}
+.entra :is(.mem,.ticket){animation:sube .6s var(--reb) both;animation-delay:calc(var(--i,0)*70ms)}
+/* Papelito que sale: sombra que sigue el borde quemado */
+.cada{filter:drop-shadow(0 18px 26px #000b)}.gran.quemado{box-shadow:inset 0 0 40px #8a3f0e8c,inset 0 0 12px #3b1705!important}
+@media(min-width:900px){
+#mundo::before{background:linear-gradient(90deg,#0B0716f0,#0B0716cc 32%,#0B071600 56%),linear-gradient(#0B071600 74%,#0B0716b3)}.mem.sola{grid-column:auto}
+#mundo .cab{flex-wrap:wrap}#mundo .cab>div{flex:1 1 100%}#mundo .cab h1{-webkit-line-clamp:3;overflow-wrap:break-word;font-size:clamp(48px,min(7.6vw,62vw/var(--l,12)),136px)}.cab{gap:0 14px}#mundo .cab .ico{position:absolute;right:0;bottom:-8px;margin:0}
+.album{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px 28px}.nota textarea{font-size:44px;line-height:52px;padding-top:36px}.nota{background:radial-gradient(circle at 40% 20%,#FFF8E4,#F8E6BC 70%,#EACB90)}}
 </style>
 </head>
 <body>
@@ -348,7 +388,7 @@ function pintarPista(){
   if(!ids.includes(V.f))V.f=ids[Math.min(ids.length-1,Math.max(0,Math.round(pista.scrollLeft/(pista.clientWidth||1))))]||null;
   l.forEach((f,i)=>{let e=slides.get(f.id);if(!e){e=document.createElement('section');e.className='slide';e.dataset.id=f.id;e.innerHTML='<button class="toca" data-a="agitar" aria-label="Sacudir el frasco"></button>';slides.set(f.id,e)}if(pista.children[i]!==e)pista.insertBefore(e,pista.children[i]||null)});
   if(nuevaTab)M.sync([]);
-  M.sync(l.map(f=>({id:f.id,color:col(f),fx:efecto(f),cerrado:cerrado(f)||destapado===f.id,nacer:nacido===f.id,papeles:adentro(f).map(p=>({id:p.id,sorp:!!p.o}))})),nuevaTab||destapado);demoOn=false;
+  M.sync(l.map(f=>({id:f.id,nombre:f.n,color:col(f),fx:efecto(f),cerrado:cerrado(f)||destapado===f.id,nacer:nacido===f.id,papeles:adentro(f).map(p=>({id:p.id,sorp:!!p.o}))})),nuevaTab||destapado);demoOn=false;
   if(nuevaTab){M.mirar(Math.max(0,ids.indexOf(V.f)),true);if(!document.body.classList.contains('ritual'))M.velas(1)}
   if(nacido&&slides.has(nacido)){const id=nacido;nacido=null;V.f=id;ir(id,false);son.nacer();vibra([15,40,15])}
   if(destapado&&slides.has(destapado)){const id=destapado;destapado=null;V.f=id;ir(id,false);M.mirar(ids.indexOf(id),true);setTimeout(()=>pintar(),500);vibra([20,30,40])}
@@ -357,7 +397,7 @@ function cinta(){
   const pl=papeles().filter(p=>p.e==='p').sort((a,b)=>(b.st||0)-(a.st||0)),fila=(t,b)=>`<div class="cin"><span>${t}</span>${b}</div>`,b=(a,t,id='')=>`<button class="b s p" data-a="${a}" data-id="${esc(id)}">${t}</button>`;
   if(error||cargado&&!conectado)return fila(esc(error||'Sin conexión. No cierres la app si hiciste cambios.'),'');
   if(V.t==='luego')return'';
-  if(pl.length)return`<button class="cin" data-a="planes"><span><b>El plan:</b> ${esc(pl.filter(p=>p.st===pl[0].st).map(p=>p.t).join(' + '))}</span><span class="b s p" style="flex:none">Ver</span></button>`;
+  if(pl.length)return`<button class="cin" data-a="planes"><span><b>El plan:</b> ${esc(pl.filter(p=>p.st===pl[0].st).map(p=>p.t).join(' + '))}</span><span class="ver">Ver</span></button>`;
   if(!pareja())return fila('Falta la otra persona. Mandale el enlace.',b('invitar','Invitar'));
   if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone&&!ls.get('sininst'))return fila('Tocá Compartir y «Agregar a inicio» para tener el ícono.',b('sininst','Listo'));
   /* Una vez cada dos semanas pregunta por algo que está esperando sin fecha. */
@@ -369,10 +409,10 @@ const poner=(e,h)=>{if(e.h!==h){e.h=h;e.innerHTML=h}};
 const sueltos=()=>{const ab=new Set(frascos().filter(f=>!cerrado(f)).map(f=>f.id));return papeles().filter(p=>!p.e&&espera(p)&&ab.has(p.f))};
 function pintarMarco(){
   const l=deTab(),f=l.find(x=>x.id===V.f),z=V.t==='luego',lz=$('#tira>div')?.scrollLeft||0;
-  poner($('#tira'),`<div>${l.map(x=>`<button class="chip" data-a="abrir" data-id="${esc(x.id)}" aria-current="${x.id===V.f}">${esc(x.n)}</button>`).join('')}<button class="chip" data-a="${z?'nuevofz':'nuevof'}">${IC.mas}Frasco</button></div>${ico('ajustes','eng','Ajustes')}`);
+  poner($('#tira'),`<div>${l.map(x=>`<button class="chip" data-a="abrir" data-id="${esc(x.id)}" aria-current="${x.id===V.f}">${esc(x.n)}</button>`).join('')}<button class="chip" data-a="${z?'nuevofz':'nuevof'}" aria-label="Frasco nuevo">${IC.mas}<span>Frasco</span></button></div>${ico('ajustes','eng','Ajustes')}`);
   const t=$('#tira>div');t.scrollLeft=lz;const c=t.querySelector('[aria-current=true]');if(c)t.scrollTo({left:c.offsetLeft-t.offsetLeft-20,behavior:QUIETO.matches?'instant':'smooth'});
   const dentro=f?papeles().filter(p=>p.f===f.id&&!p.e):[],listos=f&&!z?enJuego(D,f.id):[],n=f&&!z?enJuego(D,f.id,F).length:0,nf=Object.values(F).filter(v=>v!=null).length,su=sueltos().length;
-  poner($('#cab'),f?`<div><h1>${esc(f.n)}</h1><p>${z?(f.d?'Se abre solo el '+fecha(f.d):dentro.length?cuantos(dentro.length)+' esperando':'Para lo que todavía no se puede'):!listos.length?(dentro.length?'Por hoy no queda nada para sacar':'Metan la primera idea'):nf?`${n} de ${listos.length} pasan los filtros`:cuantos(n)+' en juego'}</p></div>${ico('sonido',mudo?'mudo':'son',mudo?'Activar el sonido':'Silenciar')}${ico('editarf','lapiz','Editar el frasco')}`:`<div><h1>${z?'Más adelante':'¿Qué hacemos?'}</h1></div>`);
+  poner($('#cab'),f?`<div><h1 class="tit" style="--l:${Math.max(6,...f.n.split(/\s+/).map(x=>x.length))}">${esc(f.n)}</h1><p>${z?(f.d?'Se abre solo el '+fecha(f.d):dentro.length?cuantos(dentro.length)+' esperando':'Para lo que todavía no se puede'):!listos.length?(dentro.length?'Por hoy no queda nada para sacar':'Metan la primera idea'):nf?`${n} de ${listos.length} pasan los filtros`:cuantos(n)+' en juego'}</p></div>${ico('editarf','lapiz','Editar el frasco')}`:`<div><h1>${z?'Más adelante':'¿Qué hacemos?'}</h1></div>`);
   poner($('#cinta'),cinta());
   $('#nada').hidden=!!f;pista.hidden=!f;if(!f)poner($('#nada'),`<p>${z?'Acá van los frascos cerrados: viajes, mudanzas, lo que hoy no se puede.':'Creen un frasco para empezar a meter ideas.'}</p>`);
   const b=(a,i,t,x='')=>`<button class="${x}" data-a="${a}">${IC[i]}${t}</button>`;
@@ -390,12 +430,15 @@ function vUnirse(){const m=ents(D.m);return`${portada(m[0]?esc(m[0].n)+' te invi
 ${m.length<2?`<form class="caja" data-f="unirse"><label>¿Cómo te llamás?<input id="n3" name="n" maxlength="20" required autocomplete="given-name"></label><button class="b p g">Entrar</button></form>`:''}
 ${m.length?`<div class="caja"><h2>¿Ya usabas la app? ¿Quién sos?</h2><div class="fila">${m.map(x=>`<button class="b" data-a="soy" data-id="${esc(x.id)}">${esc(x.n)}</button>`).join('')}</div></div>`:''}`}
 function vHist(){
-  const l=papeles().filter(p=>p.e).sort((a,b)=>(b.st||0)-(a.st||0)),g=e=>l.filter(p=>p.e===e);let i=0;
-  const b=(a,p,t,c='')=>`<button class="b s ${c}" data-a="${a}" data-id="${esc(p.id)}">${t}</button>`;
-  const it=(p,x)=>`<li class="rec" style="--i:${Math.min(++i,9)}">${Object.entries(p.ph||{}).map(([u,t])=>`<img data-foto="${esc(p.id)}/${esc(u)}|${esc(t)}" alt="Foto de ${esc(nom(u))}">`).join('')}${esc(p.t)}<small>${esc(p.fn||'')} · ${fecha(p.s)}</small>${Object.entries(p.n||{}).map(([u,t])=>`<small><b>${esc(nom(u))}:</b> ${esc(t)}</small>`).join('')}<div class="fila">${x}</div></li>`;
-  return`<h1>Ya salieron</h1>${l.length?'':'<p style="margin-top:14px">Todavía no salió nada. Lo que hagan queda acá, con sus notas y fotos, y no se repite.</p>'}
-${g('p').length?`<h2 class="sec">Para hacer</h2><ul class="muro">${g('p').map(p=>it(p,b('hecho',p,'Ya lo hicimos','p')+b('devolver',p,'Al final no'))).join('')}</ul>`:''}
-${g('h').length?`<h2 class="sec">Lo hicimos</h2><ul class="muro">${g('h').map(p=>it(p,b('hecho',p,p.n?.[yo]||p.ph?.[yo]?'Cambiar mi nota o foto':'Agregar nota o foto'))).join('')}</ul>`:''}`}
+  const l=papeles().filter(p=>p.e).sort((a,b)=>(b.st||0)-(a.st||0)),pl=l.filter(p=>p.e==='p'),he=l.filter(p=>p.e==='h');let i=0;
+  const b=(a,p,t,c='')=>`<button class="b s ${c}" data-a="${a}" data-id="${esc(p.id)}">${t}</button>`,n=()=>`style="--i:${Math.min(++i,9)}"`;
+  const mes=p=>{const[a,m]=String(p.s||'').split('-').map(Number);if(!a||!m)return'Antes';const t=new Date(a,m-1).toLocaleDateString('es-AR',{month:'long',...(a!==new Date().getFullYear()&&{year:'numeric'})});return t[0].toUpperCase()+t.slice(1)};
+  const plan=p=>`<li class="ticket" ${n()}><p>${esc(p.t)}</p><small>${esc(p.fn||'')} · salió el ${fecha(p.s)}</small><div class="fila">${b('hecho',p,'Ya lo hicimos','p')+b('devolver',p,'Al final no')}</div></li>`;
+  const mem=(p,sola)=>{const ph=Object.entries(p.ph||{}),mio=p.n?.[yo]||p.ph?.[yo],t=mio?'Editar':'Agregar nota o foto';return`<li class="mem${ph.length?' con':sola?' sola':''}" ${n()}>${ph.length?`<div class="fotos">${ph.map(([u,t])=>`<img data-foto="${esc(p.id)}/${esc(u)}|${esc(t)}" alt="Foto de ${esc(nom(u))}">`).join('')}</div>`:''}<p>${esc(p.t)}</p><small>${esc(p.fn||'')} · ${fecha(p.s)}</small>${Object.entries(p.n||{}).map(([u,t])=>`<blockquote>${esc(t)}<cite>${esc(nom(u))}</cite></blockquote>`).join('')}<button class="ed" data-a="hecho" data-id="${esc(p.id)}" aria-label="${t}: ${esc(p.t)}">${IC[mio?'lapiz':'foto']}${t}</button></li>`};
+  const meses=[];for(const p of he){const m=mes(p);if(meses.at(-1)?.[0]!==m)meses.push([m,[]]);meses.at(-1)[1].push(p)}
+  return`<header class="alb"><h1>Ya salieron</h1><p>${l.length?[he.length&&(he.length===1?'1 recuerdo':he.length+' recuerdos'),pl.length&&(pl.length===1?'1 plan por hacer':pl.length+' planes por hacer')].filter(Boolean).join(' · '):'Todavía no salió nada. Lo que hagan queda acá, con sus notas y fotos, y no se repite.'}</p></header>
+${pl.length?`<h2 class="sec">Para hacer</h2><ul class="tickets">${pl.map(plan).join('')}</ul>`:''}
+${meses.map(([m,x])=>`<h2 class="sec mes">${esc(m)}</h2><ul class="album">${x.map(p=>{const s=x.filter(q=>!Object.keys(q.ph||{}).length);return mem(p,s.length%2&&p===s.at(-1))}).join('')}</ul>`).join('')}`}
 let tabVista='';
 function armarDemo(){if(demoOn)return;M.pausado=false;demoOn=true;M.sync([]);M.mirar(0,true);M.velas(1);const P=Array.from({length:14},(_,i)=>({id:'demo'+i*7,sorp:i===6})),d={id:'demo',color:COL[3],fx:'estrellas'};if(QUIETO.matches)return M.sync([{...d,papeles:P}],true);M.sync([{...d,papeles:[]}],true);P.forEach((_,i)=>setTimeout(()=>demoOn&&M.sync([{...d,papeles:P.slice(0,i+1)}]),500+i*170))}
 function pintar(){
@@ -531,14 +574,14 @@ const A={
   invitar(){const ya=pareja();abrirDlg(`<h2>Tu carta</h2><p style="margin-bottom:16px">${ya?'La próxima vez que '+esc(ya.n)+' abra la app':'La primera vez que abra el enlace'}, sale del fuego un papelito con lo que escribas acá.</p><label>Qué dice<textarea id="carta" name="t" rows="4" maxlength="240" placeholder="Encontré un lugar para guardar todo lo que tenemos ganas de hacer.">${esc(D.carta?.t)}</textarea></label><button class="b p g">${ya?'Dejarle la carta':'Mandar el enlace'}</button><div class="fila" style="margin-top:12px"><button type="button" class="b" data-a="verCarta">Ver cómo lo va a ver</button><button type="button" class="b" data-a="cerrar">Cerrar</button></div>`,'carta')},
   verCarta(){const t=$('#carta').value.trim();guardarCarta(t);dlg.close();if(!V.f||mundo.hidden)return aviso('Abrí un frasco para verla');prologo(t,nom(yo),true)},
   lista(){hoja('lista')},sueltos(){hoja('sueltos')},filtros(){hoja('filtros')},planes(){hoja('planes')},
-  escribir(){abrirDlg(`<div class="nota"><textarea id="nuevo" name="t" maxlength="120" required autofocus enterkeyhint="done" placeholder="Escribí una idea" aria-label="Una idea para ${esc(D.f[V.f].n)}"></textarea></div><label class="chk"><input type="checkbox" id="sp" ${SP?'checked':''}>Que sea sorpresa para ${esc(pareja()?.n||'la otra persona')}</label><button class="b sol g" id="meter">Meter al frasco</button><div class="fila" style="margin-top:14px"><button class="b" value="otra">Meter y escribir otra</button><button type="button" class="b" data-a="cerrar">Cerrar</button></div>`,'agregar','comp')},
+  escribir(){abrirDlg(`<div class="nota"><textarea id="nuevo" name="t" maxlength="120" required autofocus enterkeyhint="done" placeholder="Escribí una idea…" aria-label="Una idea para ${esc(D.f[V.f].n)}"></textarea></div><label class="chk"><input type="checkbox" id="sp" ${SP?'checked':''}>Que sea sorpresa para ${esc(pareja()?.n||'la otra persona')}</label><button class="b sol g" id="meter">Meter al frasco</button><div class="fila"><button class="b" value="otra">Meter y seguir</button><button type="button" class="b" data-a="cerrar">Cerrar</button></div>`,'agregar','comp')},
   reintentar(){escuchar()},
   sininst(){ls.set('sininst','1');pintar()},
   soy(b){entrar(cod,b.dataset.id)},
   salir(b){if(D&&b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='Tocá de nuevo para salir';return}if(ref&&yo&&D?.m?.[yo])ref.child(`m/${yo}/on`).remove().catch(()=>{});ls.del('copia-'+cod);ls.del('cod');ls.del('yo');cod=yo=null;V={t:'frascos',f:null};fotos.clear();history.replaceState(null,'',location.pathname);if(dlg.open)dlg.close();escuchar()},
   async mandar(){const url=invitar();if(navigator.share)try{await navigator.share({title:'Papelitos',url});return}catch(e){if(e.name==='AbortError')return}
     try{await navigator.clipboard.writeText(url);aviso('Enlace copiado')}catch{abrirDlg(`<h2>Enlace para invitar</h2><label>Copialo y mandalo<input id="li" readonly value="${esc(url)}"></label><button type="button" class="b" data-a="cerrar">Cerrar</button>`,'nada')}},
-  ajustes(){abrirDlg(`<h2>Ajustes</h2><label>Tu nombre<input id="an" name="n" maxlength="20" required value="${esc(nom(yo))}"></label>${botones()}<p class="m" style="margin:20px 0 10px">Quien tenga el enlace puede ver y cambiar todo. Mandáselo solo a la otra persona.</p><div class="fila"><button type="button" class="b" data-a="${pareja()?'mandar':'invitar'}">Mandar el enlace</button>${pareja()?'<button type="button" class="b" data-a="invitar">Escribirle una carta</button>':''}<button type="button" class="b" data-a="salir">Salir en este celu</button></div>${window.DeviceOrientationEvent&&matchMedia('(pointer:coarse)').matches?`<label class="chk" style="margin-top:16px"><input type="checkbox" id="mov" ${ls.get('mov')?'checked':''}>Mover los papelitos al inclinar el celu</label>`:''}${AVISOS?'<div id="avz" style="margin-top:20px"></div>':''}`,'ajustes');A.verAvisos()},
+  ajustes(){abrirDlg(`<h2>Ajustes</h2><label>Tu nombre<input id="an" name="n" maxlength="20" required value="${esc(nom(yo))}"></label>${botones()}<p class="m" style="margin:20px 0 10px">Quien tenga el enlace puede ver y cambiar todo. Mandáselo solo a la otra persona.</p><div class="fila"><button type="button" class="b" data-a="${pareja()?'mandar':'invitar'}">Mandar el enlace</button>${pareja()?'<button type="button" class="b" data-a="invitar">Escribirle una carta</button>':''}<button type="button" class="b" data-a="salir">Salir en este celu</button></div><label class="chk" style="margin-top:16px"><input type="checkbox" id="snd" ${mudo?'':'checked'}>Sonidos</label>${window.DeviceOrientationEvent&&matchMedia('(pointer:coarse)').matches?`<label class="chk"><input type="checkbox" id="mov" ${ls.get('mov')?'checked':''}>Mover los papelitos al inclinar el celu</label>`:''}${AVISOS?'<div id="avz" style="margin-top:20px"></div>':''}`,'ajustes');A.verAvisos()},
   async verAvisos(){if(!AVISOS)return;const ios=/iPhone|iPad/.test(navigator.userAgent),su=await suscripcion().catch(()=>null),z=$('#avz');if(!z)return;
     z.innerHTML=`<p class="t" style="margin-bottom:8px">Avisos en este celu</p>`+(!puedePush||ios&&!navigator.standalone?`<p class="m">${ios?'Para activarlos, abrí la app desde el ícono de inicio.':'Este navegador no los permite.'}</p>`:Notification.permission==='denied'?'<p class="m">Están bloqueados. Se habilitan en los ajustes del celu.</p>':`<button type="button" class="b" data-a="${su?'avisosNo':'avisosSi'}">${su?'Desactivar':'Activar'}</button>`)},
   async avisosSi(b){b.disabled=true;try{if(await Notification.requestPermission()!=='granted')return A.verAvisos();
@@ -593,7 +636,7 @@ const Fm={
   nada(){}
 };
 document.addEventListener('click',e=>{if(e.target===dlg)return dlg.close();const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a]?.(b)});
-document.addEventListener('change',e=>{if(e.target.id==='sp')SP=e.target.checked;if(e.target.id==='mov'){const x=e.target;if(x.checked)mover().then(ok=>{if(ok)ls.set('mov','1');else{x.checked=false;aviso('El celu no dio permiso para el movimiento')}});else{ls.del('mov');movOn=false;M.gravedad(0,1)}}});
+document.addEventListener('change',e=>{if(e.target.id==='snd')A.sonido();if(e.target.id==='sp')SP=e.target.checked;if(e.target.id==='mov'){const x=e.target;if(x.checked)mover().then(ok=>{if(ok)ls.set('mov','1');else{x.checked=false;aviso('El celu no dio permiso para el movimiento')}});else{ls.del('mov');movOn=false;M.gravedad(0,1)}}});
 document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,d=Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));
   if(['crear','unirse','frasco','ajustes'].includes(f.dataset.f)&&!d.n||['agregar','papel'].includes(f.dataset.f)&&!d.t)return aviso('Falta completar el texto');Fm[f.dataset.f]?.(d,f,e.submitter)});
 /* Enter mete la idea: un papelito es una sola frase. */
