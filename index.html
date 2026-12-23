@@ -16,7 +16,7 @@
 <link rel="icon" href="iconos/192.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+Unicase:wght@500;600;700&family=Mulish:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Cormorant+Unicase:wght@500;600;700&family=Mulish:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--c:#C4213F;--ink:#1d1512;--sol:#FFD23F;--pan:#FFF6DC;--mute:#6A4A66;--lin:#1d15122e;--acc:#C4213F;--mano:Fondamento,"Bradley Hand",cursive;--g:max(20px,env(safe-area-inset-left));--nav:calc(66px + env(safe-area-inset-bottom));--reb:cubic-bezier(.2,1.5,.4,1)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -252,6 +252,7 @@ dialog.comp::backdrop{background:linear-gradient(#070a0cd9,#070a0c99 60%,#070a0c
 .preg h2{margin-bottom:16px}.preg .ops{display:grid;gap:10px;margin-bottom:18px}.preg .ops .b{width:100%}.preg .ops .b[aria-pressed=true]{background:linear-gradient(#EFEAE0,#C9C2B3);color:var(--ink);text-shadow:none}.preg .ops.dos{grid-template-columns:1fr 1fr}
 .preg .fila{justify-content:space-between}
 dialog #av{top:calc(14px + env(safe-area-inset-top));bottom:auto}
+.r:not(.lacre){font-size:11.5px;font-weight:400;gap:6px}@media(min-width:900px){.r:not(.lacre){font-size:13px}}@media(max-width:350px){.r:not(.lacre){font-size:11px}}
 </style>
 </head>
 <body>
@@ -413,7 +414,7 @@ if(ls.get('mov'))addEventListener('click',()=>mover(),{once:true});
 /* Dibujos */
 const col=f=>COL[(f?.k||0)%COL.length];
 const I=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-const IC={sobre:I('<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'),llave:I('<circle cx="8" cy="15.5" r="4"/><path d="M11 12.7L20 4M16.5 7.5l3 3M14 10l2 2"/>'),pluma:I('<path d="M4 20c2-7 6-13 16-16-1 8-6 12-13 12M4 20l7-8"/>'),eng:I('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>'),mas:I('<path d="M12 5v14M5 12h14"/>'),lapiz:I('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),lista:I('<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>'),filtro:I('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>'),combo:I('<rect x="3" y="8" width="11" height="12" rx="2"/><path d="M9 4h10a2 2 0 0 1 2 2v10"/>'),fr:I('<path d="M7 3h10v4H7zM7 7c0 2-2 3-2 5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7c0-2-2-3-2-5"/>'),luna:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),son:I('<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),mudo:I('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),foto:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/>')};
+const IC={sobre:I('<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'),llave:I('<circle cx="8" cy="15.5" r="4"/><path d="M11 12.7L20 4M16.5 7.5l3 3M14 10l2 2"/>'),ojo:I('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),pluma:I('<path d="M12 19l7-7 3 3-7 7z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18z"/><path d="M2 2l7.6 7.6"/><circle cx="11" cy="11" r="2"/>'),eng:I('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>'),mas:I('<path d="M12 5v14M5 12h14"/>'),lapiz:I('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),lista:I('<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>'),filtro:I('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>'),combo:I('<rect x="3" y="8" width="11" height="12" rx="2"/><path d="M9 4h10a2 2 0 0 1 2 2v10"/>'),fr:I('<path d="M7 3h10v4H7zM7 7c0 2-2 3-2 5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7c0-2-2-3-2-5"/>'),luna:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),son:I('<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),mudo:I('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),foto:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/>')};
 const ico=(a,i,t)=>`<button class="ico" data-a="${a}" aria-label="${t}">${IC[i]}</button>`;
 const cuantos=n=>n===1?'1 papelito':n+' papelitos';
 const datos=p=>oculta(p)?'Se lee cuando salga':[quien(p),p.w===hoy()&&'Vetado hoy, vuelve mañana',p.o&&!p.e&&'Sorpresa',p.g!=null&&PLATA[p.g],p.h!=null&&TIEMPO[p.h],p.l!=null&&LUGAR[p.l],p.q&&(p.q.t==='fecha'?(espera(p)?'Desde el '+fecha(p.q.f):'Se liberó el '+fecha(p.q.f)):'Falta: '+(FALTA[p.q.t]||'').toLowerCase()+(p.q.m?' ('+p.q.m+')':''))].filter(Boolean).map(esc).join(' · ');
@@ -478,7 +479,7 @@ function pintarMarco(){
   poner($('#cinta'),cinta());
   $('#nada').hidden=!!f;pista.hidden=!f;if(!f)poner($('#nada'),`<p>${z?'Acá van los frascos cerrados: viajes, mudanzas, lo que hoy no se puede.':'Creen un frasco para empezar a meter ideas.'}</p>`);
   const b=(a,i,t,x='',no)=>`<button class="r ${x}" data-a="${a}" ${no?'disabled':''}><i>${IC[i]}</i><span>${t}</span></button>`;
-  poner($('#acc'),f?`<div class="dock"><div class="lado">${b('lista','lista','Ver ideas')+(z&&!su?'':b('escribir','pluma','Meter idea'))}</div>${z?b('destapar','llave','Ya podemos','lacre'):b('sortear','sobre','Sacar uno','lacre',!n)}<div class="lado">${z?(su?b('sueltos','luna',`Otras ${su}`):b('escribir','pluma','Meter idea')):(listos.length>1?b('filtros','filtro',nf?`Filtros (${nf})`:'Filtros',nf?'on':''):'')+(conAlgo().length>1?b('combo','combo','Combo'):'')}</div></div>`:`<div class="pri"><button class="b sol" data-a="${z?'nuevofz':'nuevof'}">Crear un frasco</button></div>`);
+  poner($('#acc'),f?`<div class="dock"><div class="lado">${b('lista','ojo','Ideas')+(z&&!su?'':b('escribir','pluma','Nueva idea'))}</div>${z?b('destapar','llave','Ya podemos','lacre'):b('sortear','sobre','Sacar uno','lacre',!n)}<div class="lado">${z?(su?b('sueltos','luna',`Otras ${su}`):b('escribir','pluma','Nueva idea')):(listos.length>1?b('filtros','filtro',nf?`Filtros (${nf})`:'Filtros',nf?'on':''):'')+(conAlgo().length>1?b('combo','combo','Combo'):'')}</div></div>`:`<div class="pri"><button class="b sol" data-a="${z?'nuevofz':'nuevof'}">Crear un frasco</button></div>`);
 }
 
 /* Pantallas */
