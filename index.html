@@ -217,7 +217,7 @@ nav{background:none;border:0;padding:4px 14px calc(8px + env(safe-area-inset-bot
 nav button,nav button[aria-current=page]{min-height:52px;color:var(--gris);font-size:13px;border:1px solid var(--linea);border-radius:0;border-left-width:0;background:#0f1518;max-width:170px;box-shadow:inset 0 1px 0 #ffffff14}nav button:first-child{border-radius:26px 0 0 26px;border-left-width:1px}nav button:last-child{border-radius:0 26px 26px 0}nav button[aria-current=page]{color:#fff;background:linear-gradient(#2c383e,#1b2428);box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 var(--acc)}nav button:active:not(:disabled){transform:none;filter:brightness(1.2)}nav button[aria-current=page] svg{animation:none}nav .i{width:19px;height:19px}
 .cab p{color:#C3CBCC;font-size:15px;text-shadow:0 1px 8px #000}
 .cin{background:#0f1619d9;border:1px solid var(--linea);color:var(--hueso);border-radius:18px;box-shadow:var(--bisel);padding:8px 8px 8px 18px}.cin b{color:#fff;font-weight:700}.ver{min-height:38px;padding:0 18px;border-radius:999px;border:1px solid var(--linea);background:var(--piel);color:var(--hueso);font-weight:600;font-size:14px;box-shadow:var(--bisel)}
-@media(max-width:899px){.tira>div{gap:8px}.chip,.chip[aria-current=true]{min-height:46px;padding:6px 18px 8px;border-radius:999px;font:500 21px/1 var(--tit);opacity:1;border:1px solid var(--linea);background:var(--piel);color:#B7C0C1;text-shadow:0 1px 2px #000;box-shadow:var(--bisel)}.chip[aria-current=true]{color:#1b1a18;background:linear-gradient(#EFEAE0,#C9C2B3);border-color:#fff6;text-shadow:none;font-weight:600}.chip[data-a^=nuevof]{width:46px;height:46px;min-height:46px;padding:0;border-color:var(--linea);color:var(--hueso)}.cab .ico{background:var(--piel);border-color:var(--linea)}.cab{padding-top:12px}}
+@media(max-width:899px){.tira>div{gap:8px}.chip,.chip[aria-current=true]{min-height:34px;padding:3px 13px 5px;border-radius:999px;font:500 16px/1 var(--tit);opacity:1;border:1px solid var(--linea);background:var(--piel);color:#B7C0C1;text-shadow:0 1px 2px #000;box-shadow:var(--bisel)}.chip[aria-current=true]{color:#1b1a18;background:linear-gradient(#EFEAE0,#C9C2B3);border-color:#fff6;text-shadow:none;font-weight:600}.chip[data-a^=nuevof]{width:34px;height:34px;min-height:34px;padding:0;border-color:var(--linea);color:var(--hueso)}.cab .ico{background:var(--piel);border-color:var(--linea)}.cab{padding-top:12px}}
 /* Paneles */
 .caja,dialog:not(.comp){background:linear-gradient(180deg,#1a2327,#10171a);color:var(--hueso);border:1px solid var(--linea);box-shadow:inset 0 1px 0 #ffffff1a,0 24px 60px #000c}.caja{border-radius:20px}dialog::backdrop{background:#04070ac9;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}.m{color:var(--gris)}dialog:focus-visible,.nota textarea:focus-visible{outline:0}
 input,select,textarea{background:#0a0f11;color:var(--hueso);border:1px solid #c9d6d83d;box-shadow:inset 0 2px 5px #0008;border-radius:12px;color-scheme:dark}::placeholder{color:#8b979a;opacity:1}
@@ -240,11 +240,18 @@ dialog.comp::backdrop{background:linear-gradient(#070a0cd9,#070a0c99 60%,#070a0c
 .ed{margin-top:12px;min-height:44px;padding:6px 14px 6px 12px;border-radius:999px;border:1px solid #1d151240;background:linear-gradient(#2a3338,#161d21);color:var(--hueso);font-size:13px;font-weight:600;box-shadow:0 2px 5px #0006}
 #av{background:linear-gradient(#EFEAE0,#C9C2B3);color:var(--ink);border-radius:999px;box-shadow:0 10px 26px #000a}
 #prologo{background:#030506}#prologo.luz{background:#03050600}#prologo.fin{background:#070a0cb0}#prologo .gran{font-size:clamp(25px,6.8vw,38px);padding:56px 44px}#prologo .prender::before{background:#ffd9b8;box-shadow:0 0 26px 10px #ffb98c66}#prologo .firma{font-family:var(--tit);font-style:normal}
-@media(min-width:900px){#mundo::before{background:linear-gradient(90deg,#070a0cf0,#070a0cc4 30%,#070a0c00 56%),linear-gradient(#070a0c00 74%,#070a0cb3)}.chip{font:500 20px/1 var(--tit);border:1px solid var(--linea);background:var(--piel);color:#B7C0C1;padding:6px 20px 8px;box-shadow:var(--bisel)}.chip[aria-current=true]{background:linear-gradient(#EFEAE0,#C9C2B3);color:var(--ink);border-color:#fff}.dock{display:flex;justify-content:flex-start;align-items:flex-end;gap:22px}.lado{display:contents}.r.lacre{order:-1}.r i{width:64px;height:64px}.r{font-size:14px}.r.lacre i{width:132px;height:132px;margin-left:-6px}.r.lacre{font-size:18px}.r.lacre .i{width:42px;height:42px}.b.sol,.pri .b{min-height:60px;font-size:18px;max-width:420px}nav button{font-size:15px;max-width:230px}#sorteo:not(.combo) .gran.quemado{min-height:440px;font-size:88px;padding:70px}.combo .gran.quemado{min-height:190px;font-size:46px}.nota textarea{height:290px;font-size:48px;line-height:56px;padding:64px 60px 20px}#sorteo .ac .b{justify-self:center;width:100%;max-width:420px}}
+@media(min-width:900px){#mundo::before{background:linear-gradient(90deg,#070a0cf0,#070a0cc4 30%,#070a0c00 56%),linear-gradient(#070a0c00 74%,#070a0cb3)}.chip{min-height:36px;font:500 16px/1 var(--tit);border:1px solid var(--linea);background:var(--piel);color:#B7C0C1;padding:4px 15px 6px;box-shadow:var(--bisel)}.chip[aria-current=true]{background:linear-gradient(#EFEAE0,#C9C2B3);color:var(--ink);border-color:#fff}.dock{display:flex;justify-content:flex-start;align-items:flex-end;gap:22px}.lado{display:contents}.r.lacre{order:-1}.r i{width:64px;height:64px}.r{font-size:14px}.r.lacre i{width:132px;height:132px;margin-left:-6px}.r.lacre{font-size:18px}.r.lacre .i{width:42px;height:42px}.b.sol,.pri .b{min-height:60px;font-size:18px;max-width:420px}nav button{font-size:15px;max-width:230px}#sorteo:not(.combo) .gran.quemado{min-height:440px;font-size:88px;padding:70px}.combo .gran.quemado{min-height:190px;font-size:46px}.nota textarea{height:290px;font-size:48px;line-height:56px;padding:64px 60px 20px}#sorteo .ac .b{justify-self:center;width:100%;max-width:420px}}
 @media(max-width:899px){.acc{padding-inline:12px}.dock,.lado{gap:4px}.r{min-width:62px;font-size:12.5px}}
 @media(min-width:900px){#mundo .acc{padding-top:44px}nav button[aria-current=page]{font-size:15px}}
 @media(max-width:350px){.r{min-width:50px;font-size:12px}.r i{width:50px;height:50px}.r.lacre i{width:84px;height:84px}}
 @media(max-height:620px){.r.lacre i{width:76px;height:76px}.r i{width:48px;height:48px}}
+.chip{position:relative}.chip::after{content:"";position:absolute;inset:-6px -3px}.chip .i{width:16px;height:16px}.tira>div{padding-block:6px}
+/* Preguntas al meter una idea */
+.preg .idea{background:#CFC7B6 url(arte/pergamino.webp) center/160% 420%;color:var(--ink);font:italic 600 24px/1.15 var(--mano);padding:14px 18px;border-radius:2px;box-shadow:inset 0 0 14px #5a432a3d,0 3px 8px #0009;overflow-wrap:anywhere}
+.preg .pasos{display:flex;gap:6px;margin:20px 0 14px}.preg .pasos i{flex:1;height:3px;border-radius:2px;background:#c9d6d82b}.preg .pasos i.ya{background:#B8434D}
+.preg h2{margin-bottom:16px}.preg .ops{display:grid;gap:10px;margin-bottom:18px}.preg .ops .b{width:100%}.preg .ops .b[aria-pressed=true]{background:linear-gradient(#EFEAE0,#C9C2B3);color:var(--ink);text-shadow:none}.preg .ops.dos{grid-template-columns:1fr 1fr}
+.preg .fila{justify-content:space-between}
+dialog #av{top:calc(14px + env(safe-area-inset-top));bottom:auto}
 </style>
 </head>
 <body>
@@ -301,6 +308,7 @@ const cerrado=f=>!!f?.z&&!(f.d&&f.d<=hoy());
 const espera=p=>!!p.q&&!(p.q.t==='fecha'&&p.q.f&&p.q.f<=hoy());
 const pareja=()=>ents(D?.m).find(m=>m.id!==yo);
 /* Una sorpresa solo la lee quien la escribió, hasta que sale. */
+const quien=p=>p.by===yo?'Idea tuya':'Idea de '+nom(p.by);
 const oculta=p=>!!p.o&&!p.e&&p.by!==yo;
 const txt=p=>oculta(p)?'Sorpresa de '+nom(p.by):p.t;
 const nom=u=>D?.m?.[u]?.n||'Alguien';
@@ -318,13 +326,16 @@ const up=o=>ref.update(o).catch(falla);
 const tx=fn=>ref.transaction(d=>d?fn(d):d).catch(falla);
 
 /* Conexión */
+/* Dice quién metió qué cuando entra una idea del otro. Se compara con lo último que se vio en este celu. */
+function novedades(antes){if(!antes?.p||!yo||!D?.p)return;const l=ents(D.p).filter(p=>!antes.p[p.id]&&p.by!==yo&&!p.e);if(!l.length)return;
+  const p=l[0],q=nom(p.by),f=D.f?.[p.f]?.n;aviso(l.length>1?`${q} metió ${l.length} ideas`:`${q} metió una ${p.o?'sorpresa':'idea'}${f?' en '+f:''}`)}
 function escuchar(){
   if(ref)ref.off();ref=null;cargado=false;error='';D=null;
   if(!cod)return pintar();
   try{D=JSON.parse(ls.get('copia-'+cod))}catch{}
   if(!db){error='No se pudo cargar la conexión. Revisá internet y volvé a abrir la app.';return pintar()}
   ref=db.ref(BASE+'p/'+cod);
-  ref.on('value',s=>{const primera=!cargado;D=s.val();cargado=true;if(primera)presencia();error='';if(D)ls.set('copia-'+cod,JSON.stringify(D));pintar()},e=>{console.error(e);error=/permission/i.test(e.message+e.code)?'Firebase no da permiso: falta publicar las reglas nuevas de la base.':'No se pudo leer: '+e.message;pintar()});
+  ref.on('value',s=>{const primera=!cargado,antes=D;D=s.val();cargado=true;novedades(antes);if(primera)presencia();error='';if(D)ls.set('copia-'+cod,JSON.stringify(D));pintar()},e=>{console.error(e);error=/permission/i.test(e.message+e.code)?'Firebase no da permiso: falta publicar las reglas nuevas de la base.':'No se pudo leer: '+e.message;pintar()});
   pintar();
 }
 /* Quién tiene la app abierta: a esa persona no hace falta mandarle avisos. */
@@ -405,7 +416,7 @@ const I=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
 const IC={sobre:I('<rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.5L12 13l8.5-6.5"/>'),llave:I('<circle cx="8" cy="15.5" r="4"/><path d="M11 12.7L20 4M16.5 7.5l3 3M14 10l2 2"/>'),pluma:I('<path d="M4 20c2-7 6-13 16-16-1 8-6 12-13 12M4 20l7-8"/>'),eng:I('<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/>'),mas:I('<path d="M12 5v14M5 12h14"/>'),lapiz:I('<path d="M4 20l1-5L16 4l4 4L9 19z"/>'),lista:I('<path d="M8 6h12M8 12h12M8 18h12M4 6h0M4 12h0M4 18h0"/>'),filtro:I('<path d="M4 5h16l-6 8v6l-4-2v-4z"/>'),combo:I('<rect x="3" y="8" width="11" height="12" rx="2"/><path d="M9 4h10a2 2 0 0 1 2 2v10"/>'),fr:I('<path d="M7 3h10v4H7zM7 7c0 2-2 3-2 5v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7c0-2-2-3-2-5"/>'),luna:I('<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'),son:I('<path d="M4 10v4h4l5 4V6L8 10zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'),mudo:I('<path d="M4 10v4h4l5 4V6L8 10zM17 10l4 4M21 10l-4 4"/>'),foto:I('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 16l5-5 4 4 2-2 5 5"/>')};
 const ico=(a,i,t)=>`<button class="ico" data-a="${a}" aria-label="${t}">${IC[i]}</button>`;
 const cuantos=n=>n===1?'1 papelito':n+' papelitos';
-const datos=p=>oculta(p)?'Se lee cuando salga':[p.w===hoy()&&'Vetado hoy, vuelve mañana',p.o&&!p.e&&'Sorpresa',p.g!=null&&PLATA[p.g],p.h!=null&&TIEMPO[p.h],p.l!=null&&LUGAR[p.l],p.q&&(p.q.t==='fecha'?(espera(p)?'Desde el '+fecha(p.q.f):'Se liberó el '+fecha(p.q.f)):'Falta: '+(FALTA[p.q.t]||'').toLowerCase()+(p.q.m?' ('+p.q.m+')':''))].filter(Boolean).map(esc).join(' · ');
+const datos=p=>oculta(p)?'Se lee cuando salga':[quien(p),p.w===hoy()&&'Vetado hoy, vuelve mañana',p.o&&!p.e&&'Sorpresa',p.g!=null&&PLATA[p.g],p.h!=null&&TIEMPO[p.h],p.l!=null&&LUGAR[p.l],p.q&&(p.q.t==='fecha'?(espera(p)?'Desde el '+fecha(p.q.f):'Se liberó el '+fecha(p.q.f)):'Falta: '+(FALTA[p.q.t]||'').toLowerCase()+(p.q.m?' ('+p.q.m+')':''))].filter(Boolean).map(esc).join(' · ');
 const papel=p=>`<li><button type="button" class="pap ${oculta(p)?'sorp':''}" data-a="papel" data-id="${esc(p.id)}">${esc(txt(p))}${datos(p)?`<small>${datos(p)}</small>`:''}</button></li>`;
 
 /* Papel que se dobla en tres y vuela. Con abrir=true hace el camino inverso. */
@@ -482,8 +493,8 @@ function vHist(){
   const l=papeles().filter(p=>p.e).sort((a,b)=>(b.st||0)-(a.st||0)),pl=l.filter(p=>p.e==='p'),he=l.filter(p=>p.e==='h');let i=0;
   const b=(a,p,t,c='')=>`<button class="b s ${c}" data-a="${a}" data-id="${esc(p.id)}">${t}</button>`,n=()=>`style="--i:${Math.min(++i,9)}"`;
   const mes=p=>{const[a,m]=String(p.s||'').split('-').map(Number);if(!a||!m)return'Antes';const t=new Date(a,m-1).toLocaleDateString('es-AR',{month:'long',...(a!==new Date().getFullYear()&&{year:'numeric'})});return t[0].toUpperCase()+t.slice(1)};
-  const plan=p=>`<li class="ticket" ${n()}><p>${esc(p.t)}</p><small>${esc(p.fn||'')} · salió el ${fecha(p.s)}</small><div class="fila">${b('hecho',p,'Ya lo hicimos','p')+b('devolver',p,'Al final no')}</div></li>`;
-  const mem=(p,sola)=>{const ph=Object.entries(p.ph||{}),mio=p.n?.[yo]||p.ph?.[yo],t=mio?'Editar':'Agregar nota o foto';return`<li class="mem${ph.length?' con':sola?' sola':''}" ${n()}>${ph.length?`<div class="fotos">${ph.map(([u,t])=>`<img data-foto="${esc(p.id)}/${esc(u)}|${esc(t)}" alt="Foto de ${esc(nom(u))}">`).join('')}</div>`:''}<p>${esc(p.t)}</p><small>${esc(p.fn||'')} · ${fecha(p.s)}</small>${Object.entries(p.n||{}).map(([u,t])=>`<blockquote>${esc(t)}<cite>${esc(nom(u))}</cite></blockquote>`).join('')}<button class="ed" data-a="hecho" data-id="${esc(p.id)}" aria-label="${t}: ${esc(p.t)}">${IC[mio?'lapiz':'foto']}${t}</button></li>`};
+  const plan=p=>`<li class="ticket" ${n()}><p>${esc(p.t)}</p><small>${esc(p.fn||'')} · ${esc(quien(p))} · salió el ${fecha(p.s)}</small><div class="fila">${b('hecho',p,'Ya lo hicimos','p')+b('devolver',p,'Al final no')}</div></li>`;
+  const mem=(p,sola)=>{const ph=Object.entries(p.ph||{}),mio=p.n?.[yo]||p.ph?.[yo],t=mio?'Editar':'Agregar nota o foto';return`<li class="mem${ph.length?' con':sola?' sola':''}" ${n()}>${ph.length?`<div class="fotos">${ph.map(([u,t])=>`<img data-foto="${esc(p.id)}/${esc(u)}|${esc(t)}" alt="Foto de ${esc(nom(u))}">`).join('')}</div>`:''}<p>${esc(p.t)}</p><small>${esc(p.fn||'')} · ${fecha(p.s)}<br>${esc(quien(p))}</small>${Object.entries(p.n||{}).map(([u,t])=>`<blockquote>${esc(t)}<cite>${esc(nom(u))}</cite></blockquote>`).join('')}<button class="ed" data-a="hecho" data-id="${esc(p.id)}" aria-label="${t}: ${esc(p.t)}">${IC[mio?'lapiz':'foto']}${t}</button></li>`};
   const meses=[];for(const p of he){const m=mes(p);if(meses.at(-1)?.[0]!==m)meses.push([m,[]]);meses.at(-1)[1].push(p)}
   return`<header class="alb"><h1>Ya salieron</h1><p>${l.length?[he.length&&(he.length===1?'1 recuerdo':he.length+' recuerdos'),pl.length&&(pl.length===1?'1 plan por hacer':pl.length+' planes por hacer')].filter(Boolean).join(' · '):'Todavía no salió nada. Lo que hagan queda acá, con sus notas y fotos, y no se repite.'}</p></header>
 ${pl.length?`<h2 class="sec">Para hacer</h2><ul class="tickets">${pl.map(plan).join('')}</ul>`:''}
@@ -565,7 +576,7 @@ function pintarSorteo(){
   /* Lo vetado se hace un bollo y se va volando */
   sor.querySelectorAll('.cada').forEach(e=>{if(!ps.some(p=>p.id===e.dataset.id))bollo(e.querySelector('.gran'))});
   sor.className='on'+(combo?' combo':'');
-  sor.innerHTML=`<div class="cielo"></div>${ps.map((p,i)=>`<div class="cada ${nuevos.includes(p.id)?'espera':''}" data-id="${esc(p.id)}"><div class="gran quemado"><div>${combo||p.o?`<small>${esc([combo&&D.f?.[p.f]?.n,p.o&&'Sorpresa de '+nom(p.by)].filter(Boolean).join(' · '))}</small>`:''}<span>${esc(p.t)}</span></div></div>${quedan[i]&&libres.length?`<div class="fila">${libres.map(m=>`<button class="b" data-a="vetar" data-u="${esc(m.id)}" data-id="${esc(p.id)}">Veta ${esc(m.n)}</button>`).join('')}</div>`:''}</div>`).join('')}
+  sor.innerHTML=`<div class="cielo"></div>${ps.map((p,i)=>`<div class="cada ${nuevos.includes(p.id)?'espera':''}" data-id="${esc(p.id)}"><div class="gran quemado"><div><small>${esc([combo&&D.f?.[p.f]?.n,(p.o?'Sorpresa de ':'Idea de ')+nom(p.by)].filter(Boolean).join(' · '))}</small><span>${esc(p.t)}</span></div></div>${quedan[i]&&libres.length?`<div class="fila">${libres.map(m=>`<button class="b" data-a="vetar" data-u="${esc(m.id)}" data-id="${esc(p.id)}">Veta ${esc(m.n)}</button>`).join('')}</div>`:''}</div>`).join('')}
 <div class="ac"><button class="b sol g" data-a="aceptar">Lo hacemos</button>${!libres.length?'<p>Ya usaron los vetos: esto es lo definitivo.</p>':!quedan.some(Boolean)?'<p>No queda otro para sacar, así que es este.</p>':libres.length<ms.length?`<p>${esc(ms.find(m=>vs[m.id]).n)} ya usó su veto.</p>`:''}</div>`;
   if(nuevos.length)salir(nuevos,!antes.length&&!yaEsta,ps[0].f);
 }
@@ -610,6 +621,11 @@ function dlgPapel(id){const p=D.p[id];if(!p)return;E={id,g:p.g,h:p.h,l:p.l,q:p.q
 ${grupo('g',idx(PLATA),'Plata')}${grupo('h',idx(TIEMPO),'Tiempo')}${grupo('l',idx(LUGAR),'Lugar')}${grupo('q',Object.entries(FALTA),'¿Falta algo para poder hacerlo?')}
 <label id="qf">Desde cuándo se puede<input id="eqf" type="date" name="qf" value="${esc(p.q?.f)}"></label><label id="qm">Cuánta plata, más o menos<input id="eqm" name="qm" maxlength="30" value="${esc(p.q?.m)}"></label>
 ${botones(`<button type="button" class="b" data-a="borrarp">Borrar</button>`)}`,'papel');verQ()}
+/* Al meter una idea, tres preguntas para los filtros. Cada respuesta se guarda en el momento: si se cierra a la mitad, no se pierde nada. */
+const PREG=[['g','¿Cuánta plata lleva?',PLATA],['h','¿Cuánto tiempo lleva?',TIEMPO],['l','¿Dónde sería?',LUGAR]];
+function preguntar(id,otra){if(!D?.p?.[id]||dlg.open||D.s||document.body.classList.contains('ritual'))return;E={id,otra,n:0};verPreg()}
+function verPreg(){const p=D?.p?.[E.id];if(!p)return dlg.close();const[k,t,ops]=PREG[E.n],b=dlg.className==='preg'&&dlg.open;
+  abrirDlg(`<p class="idea">${esc(p.t)}</p><div class="pasos" aria-hidden="true">${PREG.map((_,i)=>`<i class="${i<=E.n?'ya':''}"></i>`).join('')}</div><h2 tabindex="-1">${t}</h2><div class="ops ${ops.length===3?'':'dos'}">${ops.map((o,i)=>`<button type="button" class="b" data-a="resp" data-v="${i}" aria-pressed="${p[k]===i}">${o}</button>`).join('')}</div><div class="fila">${E.n?'<button type="button" class="b s" data-a="pregAtras">Atrás</button>':'<button type="button" class="b s" data-a="cerrar">Ahora no</button>'}<button type="button" class="b s" data-a="pregSigue">${E.n<2?'Saltar':'Saltar y terminar'}</button></div>`,'nada','preg');if(b)dlg.querySelector('h2').focus({preventScroll:true})}
 function verQ(){if($('#qf')){$('#qf').hidden=E.q!=='fecha';$('#eqf').required=E.q==='fecha';$('#qm').hidden=E.q!=='plata'}}
 function dlgFrasco(id,z){const f=id?D.f[id]:{z,k:frascos().length};E={id,k:f.k||0,z:f.z?1:0,x:id?efecto(f):null};
   abrirDlg(`<h2>${id?'Editar frasco':'Frasco nuevo'}</h2><label>Nombre<input id="fn" name="n" maxlength="30" required value="${esc(f.n)}" placeholder="${z?'Viajes, cuando nos mudemos…':'Postres, juegos, series…'}"></label>
@@ -648,6 +664,9 @@ const A={
   combo(){E={fs:conAlgo().slice(0,3).map(f=>f.id)};abrirDlg(`<h2>Armar un combo</h2><p style="margin-bottom:14px">Sale un papelito de cada frasco que elijan.</p><div class="ch">${conAlgo().map(f=>`<button type="button" data-a="enCombo" data-id="${esc(f.id)}" aria-pressed="${E.fs.includes(f.id)}">${esc(f.n)}</button>`).join('')}</div>${grupo('g',PLATA.map((x,i)=>[i,i?'Hasta '+x.toLowerCase():x]),'Plata')}${grupo('l',idx(LUGAR),'Lugar')}<div class="fila"><button class="b p">Sacar el combo</button><button type="button" class="b" data-a="cerrar">Cancelar</button></div>`,'combo')},
   enCombo(b){const id=b.dataset.id,x=E.fs.includes(id);E.fs=x?E.fs.filter(y=>y!==id):[...E.fs,id];b.setAttribute('aria-pressed',!x)},
   cerrar(){dlg.close()},
+  resp(b){if(!D?.p?.[E.id])return dlg.close();up({[`p/${E.id}/${PREG[E.n][0]}`]:+b.dataset.v});A.pregSigue()},
+  pregSigue(){if(++E.n<PREG.length)return verPreg();const o=E.otra;dlg.close();if(o&&D.f?.[V.f])A.escribir();else aviso(PREG.some(([k])=>D.p[E.id]?.[k]!=null)?'Lista para los filtros':'Quedó sin etiquetas')},
+  pregAtras(){E.n--;verPreg()},
   op(b){const{k,v}=b.dataset,n='qx'.includes(k)?v:+v;E[k]=E[k]===n&&!'kzx'.includes(k)?null:n;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b&&E[k]!=null));verQ();verZ()},
   filtro(b){const{k,v}=b.dataset;F[k]=F[k]===+v?null:+v;pintarMarco();pintarHoja()},
   papel(b){if(oculta(D.p[b.dataset.id]))return aviso('Es sorpresa: se lee cuando salga');dlgPapel(b.dataset.id)},
@@ -677,8 +696,8 @@ const Fm={
     if(y)return aviso(y.e?`Eso ya salió el ${fecha(y.s)}`:'Eso ya está en el frasco');
     const id='p'+rid(12),o=SP,r=f.querySelector('.nota').getBoundingClientRect(),otra=b?.value==='otra';SP=false;enVuelo.add(id);
     up({['p/'+id]:{t:d.t,f:fid,by:yo,c:Date.now(),...(o&&{o:true})}}).then(()=>o&&avisar('sorpresa'));
-    if(otra){f.reset();$('#sp').checked=false;$('#nuevo').focus()}else dlg.close();
-    try{await meter(r,d.t,fid)}finally{enVuelo.delete(id);if(D)pintar()}},
+    dlg.close();try{await meter(r,d.t,fid)}finally{enVuelo.delete(id);if(D)pintar()}
+    preguntar(id,otra)},
   papel(d){const p=D.p?.[E.id];if(!p)return dlg.close();const k='p/'+E.id+'/',q=!E.q?null:{t:E.q,...(E.q==='fecha'&&{f:d.qf}),...(E.q==='plata'&&d.qm&&{m:d.qm})};
     up({[k+'t']:d.t,[k+'f']:d.f,[k+'g']:E.g??null,[k+'h']:E.h??null,[k+'l']:E.l??null,[k+'q']:q});dlg.close()},
   frasco(d){const id=E.id||'f'+rid(8),k='f/'+id+'/',o=E.id?D.f[id]?.o||0:Math.max(-1,...frascos().map(f=>f.o||0))+1;
